@@ -8,8 +8,11 @@ It never gives investment advice, recommends an investment, contacts a sponsor, 
 
 ## What's inside
 
-- **A connector** (`.mcp.json`): `https://members.investorcollective.io/api/mcp/research`. Connect it from the plugin's Connectors tab and sign in with your Investor Collective account.
-- **A skill** (`skills/investor-collective-due-diligence`): tells Claude when and how to use the connector's tools for a due diligence report.
+- **A skill** (`skills/investor-collective-due-diligence`): the full due diligence procedure, step by step, with the source playbook in `references/sources.md`.
+- **Research helpers** (`agents/`): one file per helper the procedure hands work to, such as the identity mapper, the people checker, the citation checker and the skeptic. Each says what it checks and what it hands back.
+- **The connector it works with**: `https://members.investorcollective.io/api/mcp/research`. The plugin needs it: every lookup and every write to your report goes through it. If you installed the plugin from Claude's directory, it comes with the plugin (this repository carries its `.mcp.json`); connect it from the plugin's Connectors tab and sign in with your Investor Collective account. If you downloaded the plugin from Investor Collective, add the connector first, as the setup page shows; the download leaves the connector file out so you don't end up with two.
+
+Setup, step by step: [members.investorcollective.io/research-with-ai](https://members.investorcollective.io/research-with-ai).
 
 ## Requirements
 
@@ -19,6 +22,10 @@ It never gives investment advice, recommends an investment, contacts a sponsor, 
 ## Your data
 
 Investor Collective receives only the requests Claude makes to its tools, never the rest of your conversation, your files or your other connectors. It keeps the research your Claude adds, credited to you, and a short log of which tool ran on which opportunity. Details: [investorcollective.io/privacy](https://investorcollective.io/privacy).
+
+## License
+
+Copyright Spinnio / Investor Collective. All rights reserved. See [LICENSE](LICENSE).
 
 ## Help
 
