@@ -11,16 +11,6 @@ It never gives investment advice, recommends an investment, contacts a sponsor, 
 - **A connector** (`.mcp.json`): `https://members.investorcollective.io/api/mcp/research`. Connect it from the plugin's Connectors tab and sign in with your Investor Collective account.
 - **A skill** (`skills/investor-collective-due-diligence`): starts the process. The process itself is served by Investor Collective at the start of every run, so it improves without reinstalling the plugin.
 
-## What Claude asks permission for
-
-Claude asks you before it uses a tool, and you decide each time. A report uses:
-
-- **The Investor Collective Due Diligence connector**: lookups that only read (SEC filings, court records, FINRA and SEC adviser records, sanctions lists, state registries, the deal's documents), and the tools that save research to your own report on Investor Collective. None of them publish a deal, contact anyone or move money. Your report stays private to you and our team until we review it.
-- **Web search and web fetch**, to read the sponsor's public pages.
-- **Subagents**, to run the helper agents that check the research independently.
-
-The plugin ships no settings, hooks or commands, and doesn't change Claude's permission settings.
-
 ## Requirements
 
 - An Investor Collective membership (invite-only, for accredited investors). [Request to join](https://investorcollective.io/request-to-join).

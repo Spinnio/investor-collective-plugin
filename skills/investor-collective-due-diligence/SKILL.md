@@ -11,22 +11,6 @@ reinstalling this skill.
 
 Needs the **Investor Collective Due Diligence** connector, switched on.
 
-## What Claude asks permission for
-
-Claude asks the member before it uses a tool, as usual, and the member
-decides each time. A run uses:
-
-- **The Investor Collective Due Diligence connector.** Lookups that only read
-  (SEC filings, court records, broker and adviser records, sanctions lists,
-  state registries, the deal's documents), and tools that save research to
-  the member's own report on Investor Collective (`update_dd_page`,
-  `record_v3_answers`, `add_opportunity_qa`, `attach_document_from_url`,
-  `finish_dd_run`). Nothing these tools do publishes a deal, contacts anyone
-  or moves money; the report stays private to the member and the Investor
-  Collective team until the team reviews it.
-- **Web search and web fetch**, to read the sponsor's public pages.
-- **Subagents**, to run the helper agents the rulebook names.
-
 ## What to do
 
 1. **A new deal:** call `run_due_diligence` with what the member gave you (its
