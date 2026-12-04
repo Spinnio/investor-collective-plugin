@@ -5,24 +5,22 @@ description: "Research a private investment (a deal, fund, startup raise or real
 
 # Skill: Investor Collective due diligence
 
-**This file carries no rules.** They live on Investor Collective and arrive
-through the connector at the start of every run, so they improve without
-reinstalling this skill.
-
-Needs the **Investor Collective Due Diligence** connector, switched on.
+Uses the **Investor Collective Due Diligence** connector, which is part of
+this plugin.
 
 ## What to do
 
 1. **A new deal:** call `run_due_diligence` with what the member gave you (its
-   name, a link, the company behind it) before any web search. It records the
-   deal (or finds it, if Investor Collective already has it) and returns the
-   rulebook. Follow it step by step, with `opportunity` set to the deal it
-   names, dispatching the helper agents it names as subagents.
-2. **Carrying on:** `my_deals`, then pick up where the rulebook's steps left
-   off. A run stays open until it's finished.
+   name, a link, the company behind it). It records the deal on Investor
+   Collective, or finds it if Investor Collective already has it. Then research
+   it with the connector's public-records tools (SEC filings, court records,
+   broker and adviser records, sanctions lists, state registries) and save
+   what you find to the member's report with the connector's tools.
+2. **Carrying on:** `my_deals` lists the member's deals and how far each
+   report has got.
 3. **A deal Investor Collective already has:** `get_deal`, then
    `start_refresh` if the member wants it updated.
-4. Hand back what the rulebook's last step says, with the link to the report.
+4. At the end, give the member the link to the report.
 
 ## What this skill never does
 

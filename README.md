@@ -9,7 +9,7 @@ It never gives investment advice, recommends an investment, contacts a sponsor, 
 ## What's inside
 
 - **A connector** (`.mcp.json`): `https://members.investorcollective.io/api/mcp/research`. Connect it from the plugin's Connectors tab and sign in with your Investor Collective account.
-- **A skill** (`skills/investor-collective-due-diligence`): starts the process. The process itself is served by Investor Collective at the start of every run, so it improves without reinstalling the plugin.
+- **A skill** (`skills/investor-collective-due-diligence`): tells Claude when and how to use the connector's tools for a due diligence report.
 
 ## Requirements
 
