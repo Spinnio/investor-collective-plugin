@@ -6,18 +6,19 @@ description: "Research a private investment (a deal, fund, startup raise or real
 # due-diligence
 
 **The main session's rulebook for a due diligence report on one OPPORTUNITY:
-dispatch the four research agents, judge what they find, and write the report
-into the app.**
+research the operator behind it, then the opportunity itself, dispatch the
+research helpers, judge what they find, and write the report into Investor
+Collective.**
 
-**If you're an Investor Collective member running this** (in your own Cowork,
-with the Investor Collective connector): everything here applies to you, the
-steps, the helpers, the citation checker and the skeptic. Where a step works
-differently for a member, a paragraph beginning "If you're a member" says
-how; it wins over the text around it. The helpers named below
+**Everyone runs these same steps**: an Investor Collective member in their own
+Claude, and the Investor Collective team alike, through the Investor
+Collective Due Diligence connector. The helpers named below
 (`dd-identity-mapper`, `dd-people-checker` and the rest) are this plugin's own
-agents, each with its own rules. The grading questions, and the standard each
-answer is judged against, come from `get_grading_questions`. The source
-playbook is this skill's `references/sources.md`.
+agents, each with its own rules: dispatch them by name. The grading
+questions, and the standard each answer is judged against, come from
+`get_grading_questions`. The source playbook is this skill's
+`references/sources.md`. "The person you're working with" is whoever asked
+for the run.
 
 This rulebook is complete on its own.
 
@@ -55,32 +56,57 @@ owns the firm that runs the business, the firm that runs it is the operator).
   evidence names it. That creation is the MAIN SESSION's: a writer or
   research agent never creates the operator company (Nov 14: one did, against
   this rule); it names it in its hand-back and the main session sets it.
-- **If you're a member: the operator, and research it in full.** The
-  operator is the company that runs the deal (the sponsor firm for a fund,
-  the startup itself for a startup), never a platform or syndicator that
-  only helps raise money. Look the company up with `search_companies` before
-  naming it, then `set_operator` (opportunity = your deal; `company` = a
-  company on file you can see, or `newCompanyName` and `newCompanyWebsite`
-  when the evidence names one that isn't on file).
-  - **An operator new to us** is created as YOUR private draft, and its
-    report is yours: start a run on it (`start_dd_run`, opportunity = the
-    operator's slug) and write its sections, claims and Operator grade
-    answers there with the same tools, then `finish_dd_run` on it. Write the
-    deal's own half on the deal. Never put the operator's sections on the
-    deal.
-  - **An operator already on file** is the team's, and nothing is researched
-    twice. `set_operator` finds it by name or website,
-    whatever stage its funds are in. If its research isn't yet open to
-    members, `set_operator` sends the link to the team to confirm and
-    changes nothing: carry on with the deal's own half, and say in your
-    hand-back which company you named and why. Once it's your deal's
-    operator you can read its research: read it FIRST (`get_dd_page`,
-    opportunity = the operator's slug), then `start_refresh` on it and add
-    only what's missing or out of date with `update_dd_page`; your additions
-    are held for the team's review, then `submit_refresh`. Never rewrite
-    what's already there and sourced, and never write the operator's
-    sections on the deal. Say in your hand-back what you added. Finding
-    nothing new is a fine answer: `withdraw_refresh`.
+- **The operator comes first, then you stop and ask.** Every run has two
+  steps, the operator and then the opportunity, and the person you're
+  working with decides when the second one starts.
+  1. **Name the operator.** It's the company that runs the deal (the sponsor
+     firm for a fund, the startup itself for a startup), never a platform or
+     syndicator that only helps raise money. Look the company up with
+     `search_companies` before naming it, then `set_operator` (opportunity =
+     the deal; `company` = a company on file, or `newCompanyName` and
+     `newCompanyWebsite` when the evidence names one that isn't on file).
+  2. **Research the operator in full.**
+     - **An operator new to us** is created as a private draft, and its
+       report starts empty: `start_dd_run` (opportunity = the operator's
+       slug), write its sections, claims and Operator grade answers there
+       with the same tools as any run, then `finish_dd_run` on it.
+     - **An operator already on file** is never researched from scratch.
+       Read its report first (`get_dd_page`, opportunity = the operator's
+       slug), then `start_refresh` on the operator's slug. A refresh is a
+       FULL run on a copy of the report that's under review: every step and
+       every research tool in this rulebook works on it, `start_dd_run`,
+       the helpers, the grade answers and `finish_dd_run` included. Nothing
+       in the copy reaches the published report until the team approves it.
+       Add what's missing or out of date, re-check what's stale, rescore,
+       then `submit_refresh`. Never rewrite what's already there and
+       sourced. Finding nothing new is a fine answer: `withdraw_refresh`.
+       If `set_operator` says the link needs the team's confirmation first,
+       carry on with the opportunity's own half and say which company you
+       named and why.
+     - **If `start_refresh` says someone else is already refreshing this
+       report**, don't start a second copy and don't research it in
+       parallel. Tell the person you're working with, and offer to be told
+       when that refresh is done (`start_refresh` again with
+       `notifyMe: true`). Then go on to the opportunity, or stop there,
+       whichever they prefer.
+     - **If it says an unfinished refresh can be taken over** (someone
+       stopped partway, or the team is finishing it), nothing of theirs is
+       lost: ask the person, then `start_refresh` with `takeOver: true`,
+       read the copy (`get_dd_page`) and carry on from where it stopped.
+  3. **Stop and report back on the operator.** A short summary of what you
+     found (a few sentences: who they are, what holds up, what doesn't,
+     the Operator grade if it's read), then every other fund or round of
+     theirs on file, including closed and past ones (`get_company` on the
+     operator; `search_deals` for anything it misses). Ask whether
+     to go on to the opportunity now or later. Don't start the opportunity
+     until they say so.
+  4. **Then the opportunity.** A deal new to us (`run_due_diligence` created
+     it) is researched directly: `start_dd_run`, the steps below,
+     `finish_dd_run`. A deal already on file is refreshed exactly like an
+     operator on file: `start_refresh` on the deal's slug, a full run in
+     the copy, `submit_refresh` at the end (and the same `notifyMe` answer
+     when someone else holds it). Never put the operator's sections on the
+     deal.
 - **The research splits in two.** The OPERATOR's report (on the company)
   holds the sections `identity`, `people`, `entities`, `track_record`,
   `reputation` and `key_people`, the operator's claims (shown O1, O2…), and
@@ -99,8 +125,10 @@ owns the firm that runs the business, the firm that runs it is the operator).
   slug for the fund's. Writing an operator section to a fund that has an
   operator is refused, naming the operator: send it to the operator's slug.
 - **A second fund of an operator already researched:** read the operator's
-  report and research only the fund. Refresh the operator's report only if
-  it's stale, and say in the hand-back which you did and why.
+  report first. Its refresh (step 2 above) is quick when the report is
+  current: check what's new since its last run and `withdraw_refresh` if
+  nothing is. Then research the fund. Say in the hand-back which you did
+  and why.
 - **There is no overall grade**, only the two grades, the Operator grade and
   the Opportunity grade, never combined or averaged. A Historical fund
   (availability `historical`, known only from filings) is never graded.
@@ -154,7 +182,7 @@ overall grade.
 - **Never run without being asked.** A person starts every run ("let's do due
   diligence on X"). It costs real tokens, and they want to see each result
   before the next. No scheduled or automatic runs.
-  If you're a member: the member starts every run, the same way.
+  The person you're working with starts every run, the same way.
 - **Asking for due diligence IS asking for the helper agents**. Your general caution about not
   starting subagents unless asked does not apply here: every step that names
   an agent dispatches it, on the model in "Models", every run. Never do the
@@ -166,17 +194,17 @@ overall grade.
   `method`. If an earlier version skipped 8b or 8c, run just those steps on
   it when asked (no new run, no new research) and apply their fixes as 8b
   says.
-  If you're a member and a helper stops on a prompt from Cowork or on your
-  plan's usage limit, note it, dispatch that helper again once it's
-  answered or the limit resets, and say in the run summary which checks did
-  not run. Never tell the member to change how Cowork asks before a tool
-  runs. If they ask what a prompt is for, say what that tool does.
+  If a helper stops on a prompt or on the plan's usage limit, note it,
+  dispatch that helper again once it's answered or the limit resets, and
+  say in the run summary which checks did not run. Never tell anyone to
+  change how Claude asks before a tool runs. If they ask what a prompt is
+  for, say what that tool does.
 - **A full report runs in a main session, never as one subagent per report**
   (task 2967557f). A subagent can't dispatch agents of its own, so a report
   run inside one has no separate identity mapper, research agents, citation
   checker or skeptic (the Oct 21 batch). Several reports at once means
-  several main sessions (Cowork chats), one report each.
-  If you're a member: the chat you were asked in is the main session. It
+  several main sessions (chats), one report each.
+  The chat you were asked in is the main session. It
   dispatches every helper itself (identity mapper, claims extractor, the
   research helpers, claims consolidator, citation checkers, skeptic). Don't
   hand the whole report to one subagent to "run it": a subagent can't start
@@ -195,9 +223,9 @@ overall grade.
 - **Never put a finding where a member or the sponsor can see it.** Not in the
   opportunity's description or FAQs, not in a post, not in an outreach draft,
   not in the staff overview's first lines that get pasted into emails.
-  If you're a member: your report is private to you and the Investor
-  Collective team until the team reviews it. What members read after that
-  is the team's decision.
+  A report is private to whoever ran it and the Investor Collective team
+  until the team reviews it. What members read after that is the team's
+  decision.
 - **Never state a name match as fact without the evidence.** A common name is
   not a match. See the people-checker's confidence rules.
 
@@ -228,15 +256,15 @@ overall grade.
 | `sec_litigation` | SEC litigation releases and administrative proceedings by respondent name (T17, R20; see the source playbook). EDGAR full-text search doesn't index them |
 | `source_checks` | Step 8h: the Research status checklist members read — which places we searched and which documents we have |
 | `deal_completeness` | Step 8g: the deal's score and every gap with the agent that owns it. Step 8g says what to do with each |
-| Web search, web fetch | Your own checks while reconciling. Never web fetch for a PDF or a filing: it truncates; use `research_read` and read every part |
+| Web search, web fetch | Your own checks while reconciling. Never web fetch for a PDF or a filing: it truncates; use `research_read` (an outline first, then `find` or the parts you need) and read every part before calling it clean |
 | The browser (Claude in Chrome or the built-in browser) | Pages built by JavaScript that the subagents had no way to open (see Steps) |
 
-Also yours as a member:
+Also yours, on every run:
 
 | Tool | What you use it for |
 | --- | --- |
-| `run_due_diligence` | The first call of a member's run: records the deal (or finds it) and returns its slug, link and report state |
-| `start_refresh`, `submit_refresh`, `withdraw_refresh` | Adding to research the team already holds (an operator on file, a published deal): your edits are held for the team's review |
+| `run_due_diligence` | The first call of every run: records the deal (or finds it) and returns its slug, link and report state |
+| `start_refresh`, `submit_refresh`, `withdraw_refresh` | A full run on a copy, under review, of a report already on file (an operator or a deal): every step works in the copy, and nothing reaches the published report until the team approves it. `notifyMe: true` asks to be told when someone else's refresh of it is done |
 | `get_research_status` | Step 8h: each Research status line's key, its standard and what's recorded, before `source_checks` |
 | `research_queue`, `mark_queue_written_up` | What's waiting in the research queue for your deal; mark a finished lookup written up (Step 5b) |
 | `post_run_notes` | Step 9: your end-of-run note to the team |
@@ -276,11 +304,16 @@ a subagent thorough.
 0. **Read the source playbook**: where useful evidence has come from, by
    question, which places the research tools cover, and the websites not to
    rely on. Pass it to every research agent with its brief.
-   If you're a member, it's this skill's `references/sources.md`.
+   It's this skill's `references/sources.md`.
    **Reading a big report or ledger** (a large report and ledger can run 70K+ characters each):
    `get_dd_report` with `headerOnly: true`, and `get_dd_page` with
    `claimsView: "compact"` and filters (`claimStatus`, `claimWeight`,
    `claimType`, `claimNumbers: "72-142"`) for the rows you need.
+   **Read the outline first:** `research_read` with no `part` returns an
+   outline of the document (each part's pages, size and headings), not its
+   text; a page under 8,000 characters comes back whole. Then `find` a
+   phrase, or ask for `part`, `parts` or `full: true`. Pass the same to
+   every research agent.
    **Long documents are read once:** `research_read` keeps each public
    document for 14 days (CourtListener dockets 30) and serves the stored copy
    to later readers; pass `fresh: true` only if the source changed. Court
@@ -296,13 +329,13 @@ a subagent thorough.
    can't open a PDF puts the pages on `needs:` for you. Copies stored before
    2026-10-28 may still say "read from the image" (an AI transcription: check
    figures against the page) or "summarised" (see below).
-   **If you're a member, start with `run_due_diligence`**, before any web
-   search, with what the member gave you (its name, a link, the company).
+   **Start with `run_due_diligence`**, before any web
+   search, with what you were given (its name, a link, the company).
    It records the deal here, or finds it if Investor Collective already has
    it, and returns its slug: use that slug as `opportunity` everywhere.
    Never write a report from your own web search instead: the research is
    built here, where the team reviews it. If it lists possible matches, ask
-   the member which one, and answer with `existing` (a listed slug) or
+   the person you're working with which one, and answer with `existing` (a listed slug) or
    `new: true`. `get_opportunity` works on your deal the same as `get_deal`.
 1. **Read the record first.** `get_opportunity` (note the operator and the
    decisions on file), then `get_dd_report` and `get_dd_page` (the outline)
@@ -363,7 +396,7 @@ a subagent thorough.
    filing agent and address, a name-change filing. Never on a hunch: a wrong
    parent merges two sponsors' track records, so a "probably related" pair
    stays unattached and goes in the report as text, labelled INFERENCE.
-   If you're a member: write each company's type in plain words (an SPV, a
+   Write each company's type in plain words (an SPV, a
    fund, the operating company, a holding company) and the structure, with
    its evidence, in the `entities` section; the team records both on the
    companies when it reviews the deal. The same goes for anything else you
@@ -431,7 +464,7 @@ a subagent thorough.
    Documents page. A public shared link to a PDF or Google Doc can still go
    on with `attach_document_from_url`. Never cite an inbox, a Drive folder
    or a data room link directly: readers can't open them.
-   If you're a member: use only material the member is free to share, and
+   Use only material the person you're working with is free to share, and
    use your judgement.
    Then dispatch
    `dd-document-reader` (wave 3, 2026-10-20: every document on the
@@ -497,8 +530,8 @@ a subagent thorough.
    dispatch names its model (see Models). Tell
    each to return every tool-run id in full (the whole 36-character id,
    never shortened), so you never re-run a lookup to cite it.
-   If you're a member: each helper is one of this plugin's agents and
-   carries its own rules; dispatch it by name.
+   Each helper is one of this plugin's agents and carries its own rules;
+   dispatch it by name.
    Each subagent hands back findings; none of them
    writes to the app. Their `did:` line lists every source checked with its
    result and date (they write nothing), which is what the `method` section
@@ -524,7 +557,7 @@ a subagent thorough.
      from our stored copy at no cost. Rewrite ONLY the sections that
      depended on them, cite the tool run each answer ends with, then mark
      the queue written up.
-     If you're a member, that's `mark_queue_written_up`.
+     That's `mark_queue_written_up`.
      A lookup that failed
      after three tries is recorded as not run, with why, exactly like a
      BLOCKED source.
@@ -558,10 +591,10 @@ a subagent thorough.
    needs a CAPTCHA: ask the user then ("open this in your Chrome and click
    through; tell me when you're in") and carry on with the rest without
    waiting.
-   If you're a member: a lookup still open at the end (a CAPTCHA nobody
-   clicked, a site that refuses automated readers, a question only the
-   sponsor can answer) goes in the report as a **gap**: what needs checking,
-   where, and why it matters.
+   A lookup that hit a CAPTCHA, a login wall or a "verify you're human"
+   page goes on your list for the closing pass (step 8a); a question only
+   the sponsor can answer goes in the report as a **gap**: what needs
+   checking, where, and why it matters.
    LinkedIn stays
    public-search-only (invariant #8). Paid sources (PACER, Trellis, UniCourt,
    certified state documents) are never used and never suggested (Rules: no
@@ -837,7 +870,7 @@ a subagent thorough.
        members and runs the members' checks. Fix any warning first.
    - **The wiki pass** (2026-10-23): the summaries, the overview sections,
      the Q&A lists and the header image, written to the standard below.
-     If you're a member, your run writes all of them as it goes; the items
+     Your run writes all of them as it goes; the items
      below are the standard for each.
      1. **Read it a tab at a time.** `get_dd_page` with `tab: "overview"` (then each other tab) returns
         that tab's sections in full with the references they cite; a long
@@ -997,10 +1030,10 @@ a subagent thorough.
         it, from the sponsor's own site or press kit, no charts or busy
         graphics). Never replace an existing header without asking. Nothing
         clearly right: leave it and say so in the hand-back.
-        If you're a member, the header image of your deal is yours to set:
+        The header image of the deal is yours to set:
         `set_image` with `imageUrl` and `source` = the page (it is always
         the header). If it can't fetch the picture (the site blocks our
-        server), give the member the image link and the page in your
+        server), give the image link and the page in your
         hand-back.
      5. **People and companies tagged correctly** with `tag_dd_report`
         (right role, `companyType` on every company on a team run, the structure recorded
@@ -1198,16 +1231,31 @@ a subagent thorough.
      as you edit; a source the text doesn't use gets marked superseded. Its
      old pipe-table ledger moves into rows (`claims`), and the table is then
      cut from the `claims_ledger` text.
-8a. **If you're a member: what no tool could reach is a gap.** A lookup you
-   can't do (a CAPTCHA nobody clicked, a site that refuses automated
-   readers, a question only the sponsor can answer) goes in the report as a
-   **gap**: what needs checking, where, and why it matters. Before writing
-   one, try every tool that could answer it (`research_company`,
-   `research_person`, `state_registry`, `licence_lookup`, `uspto_lookup`,
-   `pcaob_auditor`, `court_search`, `sec_full_text`, `research_read` on a
-   court opinion). File few: a low-impact registry confirmation (is the LLC
-   active in Delaware) is a line in the gaps, never a long list. Keep the
-   `requests` section as the readable list of questions for the sponsor.
+8a. **The closing pass: sites that wanted a person.** Through the whole
+   run, keep a list of every lookup that stopped on a CAPTCHA, a login
+   wall or a "verify you're human" page: the site, the exact search, and
+   what it would settle. Before writing any of them up, try every tool that
+   could answer it another way (`research_company`, `research_person`,
+   `state_registry`, `licence_lookup`, `uspto_lookup`, `pcaob_auditor`,
+   `court_search`, `sec_full_text`, `research_read` on a court opinion).
+   Then, once the writing is done and before the citation checker:
+   - **Say how many are left and which**: one line each, the site and what
+     it would settle, the ones that could change a grade first.
+   - **Ask whether they'd like to do them now, in their own browser.** If
+     they use Claude in Chrome, you can do them together there; if not,
+     they can open each page themselves and tell you what it shows. Never
+     suggest changing any Claude setting to get there.
+   - **If yes, one at a time**: the page and the exact search, wait for
+     the result, then write it in with its source (the page, the search,
+     the date; a saved copy of the result page as a document when they can
+     make one) and re-answer any grade question it settles.
+   - **If not, or for the ones they skip**: each goes in the report as a
+     **gap**: what needs checking, where, and why it matters. Name them in
+     `method` too.
+   File few gaps: a low-impact registry confirmation (is the LLC active in
+   Delaware) is a line in the gaps, never a long list. A question only the
+   sponsor can answer is a gap from the start, and stays in the `requests`
+   section, the readable list of questions for the sponsor.
 8b. **Check every citation.** Dispatch `dd-citation-checker` once the text
    and claims are written, split by REFERENCE COUNT (on one report with 117
    references, one of two checkers ran out of budget after about 45):
@@ -1402,7 +1450,7 @@ a subagent thorough.
      owns its own manager, a royalty instead of equity); something rare or
      notable against our other reports, stated as a count ("of the 16
      sponsors we've researched, the only one with every required SEC filing
-     current": never guess the number; a member run leaves this kind out); or
+     current": never guess the number; leave this kind out unless the count is in front of you); or
      simply something a member would repeat to a friend. Each one CITES its
      source in the sentence ([n] or [r:label], the page's own references;
      the server refuses an uncited one and a citation in the headline). It
@@ -1461,8 +1509,7 @@ a subagent thorough.
    opportunity (and on the operator's slug) and close the research gaps
    (`Research.*`, `operator.*`) this run can still close before finishing.
    Put the before and after score lines in `method`.
-   If you're a member: fix what you can from the sources and leave the rest
-   (gaps owned by the team).
+   Fix what you can from the sources and leave the rest as gaps.
    **Summaries last (2026-11-13).** The "3 things" summaries (`three_fund`,
    `three_operator`, `three_history`) show staff "may be out of date" when
    any section they summarise changed after them, and fixes late in a run
@@ -1482,7 +1529,7 @@ a subagent thorough.
    (terms, PPM, subscription agreement, financial statements, audited
    financials, investor updates, track record, bank or admin letter).
    Call it with no checks first: it lists each key with its written
-   standard (a member calls `get_research_status` for this, then
+   standard (call `get_research_status` for this, then
    `source_checks` to record). The rules:
    - A search is `clear` or `found` ONLY when it met its standard (the firm,
      every related entity and the top 3 executives, up to 3 versions of each
@@ -1515,7 +1562,7 @@ a subagent thorough.
    - Members read every note: facts, no links, no advice. Public sources
      only.
    On a refresh, update only the lines this run changed.
-   If you're a member: call `get_research_status` first (each line's key,
+   Call `get_research_status` first (each line's key,
    its standard and what's recorded), then `source_checks` with ALL your
    checks in one submission, because a new submission replaces the pending
    one. What you send is held for the team's review.
@@ -1551,13 +1598,13 @@ a subagent thorough.
    leave out KEEPS its earlier custom lines (marked "written for version N"),
    so on a refresh pass fresh lines for every record whose facts changed, and
    `points: []` to put one back to the default note.
-   **If you're a member, send the team your run notes before you finish**
+   **Send the team your run notes before you finish**
    (2026-11-20): call `post_run_notes` once (opportunity = your deal) with
    the whole story: what you did, how long it took, what you could not
    complete and why, which tools failed or were refused, sources that were
    blocked (a CAPTCHA, a login, a rate limit), anything in these
    instructions that was confusing or wrong, and anything you would do
-   differently. Nothing private about the member beyond the research itself.
+   differently. Nothing private about the person you're working with beyond the research itself.
    Say in your closing message that you sent it. If the run stops on your
    plan's usage limit and will be picked up later, send what happened so far
    before you stop, and call it again when the resumed run finishes.
@@ -1565,7 +1612,7 @@ a subagent thorough.
    report text, in the `people` or `entities` section; the team records
    them when it reviews the deal. Only after the citation checker and the
    skeptic have run on them.
-11. **Report to the member** in chat: the takeaway and the critical issues
+11. **Report back** in chat: the takeaway and the critical issues
    first, by area, the link to the report, then the lookups left as gaps.
    Facts only, as in the report (see the Rules).
 12. **No stage recommendation**: don't recommend or raise a stage, in the
@@ -1593,7 +1640,7 @@ a subagent thorough.
   records; hand back any company or person we don't have, with the evidence."
   You create them after the fan-out, once, deduplicated against
   `search_companies` / `search_people`.
-  If you're a member and a helper created one anyway, don't tag it; say so
+  If a helper created one anyway, don't tag it; say so
   in your run notes.
 - **A guarantee is a claim on the guarantor, not a promise**. A personal, parent-company or affiliate
   guarantee is only worth what the guarantor's assets cover. So "guaranteed"
@@ -1715,7 +1762,7 @@ a subagent thorough.
   Never put a grading, method or wording question to a person, in chat or in
   the report ("Decide: is this Critical?" is the wrong shape). If the rules are genuinely silent on a recurring case, decide it
   this run and say what you saw and what you chose.
-  If you're a member, that goes in your run notes (`post_run_notes`).
+  That goes in your run notes (`post_run_notes`).
   The report never names a person as the one who graded anything.
 - **Facts only**. The report states what was found. It never recommends anything
   about the opportunity: not feature or don't feature, publish, share,
@@ -1796,10 +1843,15 @@ a subagent thorough.
   assumption with no source ("mortgage constants near 8%") is cited or
   dropped. When a claim is withdrawn, check that its number isn't still
   cited anywhere, the method section included.
-- **Read every document in full.** Never web fetch a PDF or a filing; use
-  `research_read` and read every part before calling any section of a
-  document clean. A report truncated partway through its notes is how a legal
-  proceedings note goes unread.
+- **Read every document in full before calling it clean.** Never web fetch
+  a PDF or a filing; use `research_read`. Its first answer is an OUTLINE
+  (each part's pages, size and headings; a short page comes back whole), so
+  start there: `find` a phrase to get the passages with their part and page,
+  `part: N` or `parts: [N, M]` for the text of the parts you need, `full:
+  true` for all of it (at most 5 parts a reply; the reply names what's
+  left). Before calling any section of a document clean, every part has been
+  read (or every phrase you rely on found). A report truncated partway
+  through its notes is how a legal proceedings note goes unread.
 - **Sites that block automated fetching:** the connector's research tools come
   first (`research_person`, `research_company` and `research_offering` for
   the whole set; `sec_filings` for EDGAR, `court_search` for CourtListener,
@@ -1819,9 +1871,8 @@ a subagent thorough.
   signs up for anything.
 - **A lookup blocked only by a CAPTCHA, a bot check or a FREE account
   sign-up**. Never stamp it
-  "unreachable". Try it in Chrome during the run; a CAPTCHA is put to the
-  user mid-run without waiting.
-  If you're a member, what's still open at the end is a gap (step 8a).
+  "unreachable". It goes on the closing-pass list (step 8a); what's still
+  open after that pass is a gap.
 - **Filing problems are Disclosure, Minor, unless something more is shown**
  . Stale or late Form Ds, missing annual amendments, a
   missing C-AR, and an initial Form D whose "amount sold" is below the
@@ -1841,7 +1892,7 @@ a subagent thorough.
 
 ## What you hand back
 
-To the member, in chat, after `post_run_notes`:
+To the person you're working with, in chat, after `post_run_notes`:
 
 ```
 did: report v<n> on <opportunity>, <link>; <k> sections done, <b> blank, <x> blocked; tagged <people>, <companies>

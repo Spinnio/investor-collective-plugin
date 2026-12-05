@@ -1,4 +1,4 @@
-# Investor Collective for Claude
+# Investor Collective Due Diligence
 
 Due diligence on private investments, for members of [Investor Collective](https://investorcollective.io), a private community of accredited investors.
 
