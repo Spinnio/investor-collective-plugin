@@ -367,6 +367,17 @@ a subagent thorough.
    person for a CAPTCHA, which need an account or a fee, and which are never
    automated. Early in the run, tell the user which lookups this deal will
    need from Chrome or from them.
+   **The sponsor's own documents come first, and the person you're working
+   with can usually get them** (2026-12-05: a run that never read the
+   platform's deck went ungraded). The moment
+   you meet a deck, loan or subscription agreement, PPM, term sheet or
+   operating agreement you can't open (behind the platform's sign-in, a
+   download button, a scanned page, a link that needs their OK), stop and
+   ask then, not at the end: "There's a <document> on <site> I can't open.
+   Could you download it and drop it here, or upload it on the deal's
+   upload page?" (`list_documents` gives that address). Carry on with the
+   rest while you wait, and read it when it arrives. Only if they can't
+   get it does it become a gap.
 3. **Map the identity first, alone.** Dispatch `dd-identity-mapper` with the
    deal, the site, and any deck, PPM or links you were given. Everything else
    depends on its map, so nothing runs in parallel with it. Give it the
