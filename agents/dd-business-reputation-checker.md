@@ -96,7 +96,15 @@ does well.
    Indeed, Reddit, BiggerPockets, Ripoff Report, scam-alert sites, SEC investor
    alerts; for a financial company, the CFPB complaints `research_company`
    returns (unverified allegations). BBB and the review sites need the
-   browser or web search. Press: which coverage is independent, and which is a paid release
+   browser or web search. **Complaints, every run** (2026-12-08, task
+   5dec535d: the Research status line read "Not yet" on deals with full
+   runs): the CFPB (`cfpb_complaints` for any name `research_company`
+   didn't cover), the BBB, and the consumer-protection or press pages of the
+   attorney general of the firm's home state, on the firm and its brands.
+   Hand back what you searched and what you found for the `complaints` line,
+   even when nothing turned up. **Website history, every run**:
+   `domain_lookup` and `wayback_snapshots` on the main website, handed back
+   for the `web_history` line. Press: which coverage is independent, and which is a paid release
    (EIN Presswire, GlobeNewswire, IBN, Accesswire, "Top 100" publishers). For
    an award or list, check the publisher's own media kit or "nominate" page
    for whether a place is paid. Social presence over time: when accounts started, follower jumps, gaps,

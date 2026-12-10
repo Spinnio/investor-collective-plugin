@@ -72,14 +72,16 @@ owns the firm that runs the business, the firm that runs it is the operator).
        with the same tools as any run, then `finish_dd_run` on it.
      - **An operator already on file** is never researched from scratch.
        Read its report first (`get_dd_page`, opportunity = the operator's
-       slug), then `start_refresh` on the operator's slug. A refresh is a
-       FULL run on a copy of the report that's under review: every step and
-       every research tool in this rulebook works on it, `start_dd_run`,
-       the helpers, the grade answers and `finish_dd_run` included. Nothing
-       in the copy reaches the published report until the team approves it.
-       Add what's missing or out of date, re-check what's stale, rescore,
-       then `submit_refresh`. Never rewrite what's already there and
-       sourced. Finding nothing new is a fine answer: `withdraw_refresh`.
+       slug), then `start_refresh` on the operator's slug. A refresh works
+       on a copy of the report that's under review: every step and every
+       research tool in this rulebook works on it, `start_dd_run`, the
+       helpers, the grade answers and `finish_dd_run` included. Nothing in
+       the copy reaches the published report until the team approves it.
+       **A refresh is a light pass, not a second full run** (see "A refresh
+       is a light pass" below): research only what's new since the report's
+       date, rescore what that changes, then `submit_refresh`. Never rewrite
+       what's already there and sourced. Finding nothing new is a fine
+       answer: `withdraw_refresh`.
        If `set_operator` says the link needs the team's confirmation first,
        carry on with the opportunity's own half and say which company you
        named and why.
@@ -103,10 +105,48 @@ owns the firm that runs the business, the firm that runs it is the operator).
   4. **Then the opportunity.** A deal new to us (`run_due_diligence` created
      it) is researched directly: `start_dd_run`, the steps below,
      `finish_dd_run`. A deal already on file is refreshed exactly like an
-     operator on file: `start_refresh` on the deal's slug, a full run in
+     operator on file: `start_refresh` on the deal's slug, a light pass in
      the copy, `submit_refresh` at the end (and the same `notifyMe` answer
      when someone else holds it). Never put the operator's sections on the
      deal.
+- **A refresh is a light pass** (2026-12-08, task f07a1c61: a member's
+  refresh of an operator already on file used most of her day's Claude
+  limit redoing research we had). Asking for due diligence on a deal or
+  operator we already have lands here, so this is the common path, and it
+  should be the cheap one. The report already holds what we knew on its
+  date; the refresh adds only what has changed since.
+  1. **Start from the report and its date.** `get_dd_report`
+     (`headerOnly: true`) gives the last finished run's date; `get_dd_page`
+     (the outline, `claimsView: "compact"`) gives what it covers. That date
+     is the line: anything dated before it was already read.
+  2. **List what's new since then, and only that:**
+     - **Filings dated after it.** `research_offering` on the deal and on the
+       operator's slug, and `sec_filings` / `sec_offerings` /
+       `state_registry` for the filers the report already names: each
+       returns dates; keep the ones after the line.
+     - **New documents on the opportunity.** `list_documents`, the ones
+       added after the line.
+     - **What the report left open.** Its gaps, its questions for the
+       sponsor, and its manual checks still open.
+     - **Claims still unchecked**, and any claim whose basis a new filing or
+       document touches.
+     - **Research status lines that read "Not yet"** (`get_research_status`):
+       a check the last run never made.
+  3. **Research that list and stop.** Dispatch only the agents the list
+     needs, each with only its items (a new Form D goes to whoever owns the
+     claims it touches; a new deck to `dd-document-reader`; an open
+     background question to `dd-people-checker`). Don't re-run the identity
+     map, the claims extraction or every checker: they ran already, and
+     their work is in the report. Run the identity mapper again only if a
+     new filing names a new person or entity.
+  4. **Write what changed**: new references, the sections the new facts
+     touch, claim results, grade answers the new evidence moves. Then
+     `finish_dd_run`, and lead the hand-back with what changed.
+  5. **Nothing new is a full answer.** If the list is empty or nothing on it
+     moves the report, say so and `withdraw_refresh`.
+  A full re-run is for when the person asks for one, or the report is
+  thin enough that the list would be most of the work anyway; say which
+  you chose and why.
 - **The research splits in two.** The OPERATOR's report (on the company)
   holds the sections `identity`, `people`, `entities`, `track_record`,
   `reputation` and `key_people`, the operator's claims (shown O1, O2…), and
@@ -179,6 +219,17 @@ overall grade.
   stated publicly", "not disclosed", "we couldn't find") is NOT an answer:
   the app counts it as unanswered for R17, so
   leave the key question empty and put it in the hand-back.
+- **Pitch vs research: three differences only** (2026-12-08). In a hand-back, a cleanup pass or a record-fix proposal, list a
+  difference between the opportunity page and the research ONLY when it is
+  (a) text a public record shows false (contradicted on the ledger), (b)
+  private material or a privacy problem on the page (a private source, a
+  private name, bank details), or (c) the page contradicting itself ("every
+  room back in service" against "three of six rooms finished"). Never propose
+  attribution edits to the summary or description ("owns" to "operates",
+  adding "the sponsor says"): on the pitch we take them at their word, and an
+  unverified statement's status lives in the ledger, the findings and the
+  grade answers. Deal fields (raise, minimum, structure, timeline) stay open
+  to factual corrections.
 - **Never run without being asked.** A person starts every run ("let's do due
   diligence on X"). It costs real tokens, and they want to see each result
   before the next. No scheduled or automatic runs.
@@ -212,6 +263,14 @@ overall grade.
   independent checks never happen (on Oct 21 that changed the findings on 9
   of 10 reports). One report per chat. If a helper can't be started, stop
   and say so; don't do its work yourself.
+- **A run or a refresh is finished only when the citation check (8b) and the
+  skeptic (8c) have both run and their fixes are written** (2026-12-09). That holds for every refresh too, small or large, and above
+  all when grades were re-checked. They are never offered and never
+  optional, so don't ask whether to run them. If the work was done by a
+  helper that can't start agents of its own and it hands them back, the main
+  session dispatches both as soon as it hands back, without asking, then
+  writes their fixes. Only then finish the run, submit the refresh or tell
+  anyone it's done.
 - **A firm-wide figure that comes through a fund's material** (AUM, units,
   occupancy across the firm) belongs on the OPERATOR's `firm` claim, not the
   fund's ledger. One firm claim can carry several figures;
@@ -268,6 +327,7 @@ Also yours, on every run:
 | `get_research_status` | Step 8h: each Research status line's key, its standard and what's recorded, before `source_checks` |
 | `research_queue`, `mark_queue_written_up` | What's waiting in the research queue for your deal; mark a finished lookup written up (Step 5b) |
 | `post_run_notes` | Step 9: your end-of-run note to the team |
+| `post_news` | "Any news on X?": one news item on a deal's or operator's Updates feed (see "News on a deal or operator") |
 
 **Not in scope, and why:**
 - **No profile edits beyond creating drafts,** except a company's type and
@@ -352,8 +412,8 @@ a subagent thorough.
    again later, never write "no new filings". A filer the report never cited
    isn't covered: find it with `sec_offerings` and cite it first.
 2. **Start the run.** `start_dd_run(opportunity, scope)`: `full` the first time,
-   `refresh` to redo everything, `sections` when you were asked about one area
-   only. Keep the runId. **If it hands back a run that's already open**
+   `refresh` on a report already on file (a light pass: "A refresh is a light
+   pass" above), `sections` when you were asked about one area only. Keep the runId. **If it hands back a run that's already open**
    (Nov 14: deal 23 was started in two chats at once), stop: another chat may
    be working it. Check the run's last write (`get_dd_report`
    `headerOnly`); if it was written to in the last few hours, leave it and say
@@ -428,7 +488,9 @@ a subagent thorough.
    return, a person's core credential, the firm's capital managed, a fund's
    target return). The rest the sponsor says about that slot goes in the
    evidence as context (the headline rule: Rules). A slot with nothing said
-   stays empty. Every
+   stays empty. A podcast or interview statement fills an `open` slot only
+   when it asserts something gradeable no existing claim covers; otherwise
+   it goes in as context on the existing claims. Every
    fixed-slot claim is material: no `weight: minor`, no `sameAs` copies (an
    `open` "also worth checking" claim may be `weight: minor`, e.g. a clerical
    clash). Write
@@ -1454,8 +1516,13 @@ a subagent thorough.
      full findings, confirmed and gaps lists stay on the Findings tab; the
      highlights pick what matters, they don't repeat everything.
    - **Three things we learned** (`insights`, Oct 22): up to three of the
-     most INTERESTING facts the research turned up, good or bad, each a
-     headline and ONE sentence. Interesting means one of: a striking number
+     most INTERESTING points the research turned up, good or bad, each a
+     headline and ONE sentence. **Each is a bucket by default** (2026-12-08:
+     the bucketed ones read "fuller" and
+     "better"): two to four related facts from different sources in that
+     one sentence, adding up to a point, with a citation on each fact (see
+     "Buckets are the default" below). A lone factoid with one citation is
+     the exception. Interesting means one of: a striking number
      put in proportion ("insiders were paid several times the year's revenue,
      in a year the company lost ten times its revenue"); an unusual structure (a fund that
      owns its own manager, a royalty instead of equity); something rare or
@@ -1475,8 +1542,14 @@ a subagent thorough.
      sentence that adds up to a point no single source makes, with a
      citation on each. A single fact only when nothing combines with it.
      The richest places to look: the money, offering, track_record and terms
-     sections; Wayback captures of the same page in different years; and
-     arithmetic across Form D amendments, captures and sibling filings.
+     sections; dated pages and filings that state the same thing
+     differently over time; and arithmetic across Form D amendments and
+     sibling filings. A sponsor page seen only through Wayback is
+     background (SOURCES), so it never carries an insight on its own; pair
+     it with a source that counts or leave it out. A statement made
+     privately to us has no reference, so it can't back an insight. Where
+     the top claims already carry the sponsor-against-itself items, look to
+     structure and timing facts instead.
      Examples: a fund page's payout counter claiming more months of payouts
      than the fund has existed (the counter, the page's own "no prior
      operating history", the memorandum's formation date, and the counter's
@@ -1572,7 +1645,55 @@ a subagent thorough.
      never a lower mark on this row.
    - Members read every note: facts, no links, no advice. Public sources
      only.
-   On a refresh, update only the lines this run changed.
+   **Every line has an owner** (2026-12-08, task 5dec535d), and a normal
+   run records every line. Brief each agent to hand back its lines, then
+   record them here:
+
+   | Line | Agent | Tools |
+   |---|---|---|
+   | `sec` | dd-entity-filings-checker | research_company, sec_filings, sec_full_text |
+   | `finra` | dd-people-checker | research_person, brokercheck, adviser_firm |
+   | `federal_courts` | dd-people-checker | research_person, research_company, court_search |
+   | `state_courts` | dd-people-checker | the state court sites in the browser; a fee or CAPTCHA makes it `manual` |
+   | `sanctions` | dd-people-checker | research_person, research_company, sanctions_check |
+   | `registrations` | dd-entity-filings-checker | research_company, state_registry |
+   | `licences` | dd-entity-filings-checker | licence_lookup, state licence boards in the browser |
+   | `complaints` | dd-business-reputation-checker | cfpb_complaints, the BBB, the home state attorney general's site |
+   | `news` | dd-business-reputation-checker | web search |
+   | `web_history` | dd-business-reputation-checker | domain_lookup, wayback_snapshots |
+   | `offering` | dd-entity-filings-checker | research_offering, sec_offerings |
+   | `property` | dd-property-verifier | county assessor and recorder sites |
+   | `patents` | dd-entity-filings-checker | uspto_lookup |
+   | `auditor` | dd-entity-filings-checker | pcaob_auditor |
+   | `doc_terms`, `doc_ppm`, `doc_subscription`, `doc_updates`, `doc_custody` | dd-document-reader | list_documents, read_document |
+   | `doc_financials`, `doc_audited` | dd-financials-analyst | list_documents, read_document (pcaob_auditor for the audit) |
+   | `doc_track_record` | dd-track-record-investigator | list_documents, read_document, sec_offerings |
+
+   A line still "Not yet" at the finish shows the team why on the status
+   page (no agent covers it, or the run predates the checklist), so leave
+   none that this run could record.
+   On a refresh, update only the lines this run changed, plus any still
+   "Not yet".
+   **A one-off check carries its finding everywhere** (2026-12-08: a
+   state-courts check on one operator found a 2017 suit against its
+   CEO's companies, recorded it only in `source_checks`, and left the
+   report saying state courts "were not searched"). Whenever a check,
+   alone or as part of a run, finds something:
+   - **Into the report text, with its references.** Add the sources with
+     `update_dd_page` and rewrite every section that mentions that source or
+     that check (people background, key people, entities, legal), so the
+     report never contradicts its own Research status line. Read those
+     sections first (`get_dd_page` with `sections`) and look for lines like
+     "was not searched".
+   - **Onto the record of the person or company it is about.** A cited
+     note on their timeline (with the report's link and the source) or a
+     line on their wiki page, so the
+     fact is there the next time their page is written. Private plaintiffs
+     and other private individuals stay unnamed (by role and docket
+     number), as everywhere.
+   - Then `source_checks`. This is part of the check, never an optional
+     extra to offer at the end. A member's run does the first part only;
+     the team adds the record notes when it reviews the run.
    Call `get_research_status` first (each line's key,
    its standard and what's recorded), then `source_checks` with ALL your
    checks in one submission, because a new submission replaces the pending
@@ -1610,7 +1731,8 @@ a subagent thorough.
    so on a refresh pass fresh lines for every record whose facts changed, and
    `points: []` to put one back to the default note.
    **Send the team your run notes before you finish**
-   (2026-11-20): call `post_run_notes` once (opportunity = your deal) with
+   (2026-11-20; on a team run it takes any deal or operator, 2026-12-09):
+   call `post_run_notes` once (opportunity = your deal) with
    the whole story: what you did, how long it took, what you could not
    complete and why, which tools failed or were refused, sources that were
    blocked (a CAPTCHA, a login, a rate limit), anything in these
@@ -1619,6 +1741,17 @@ a subagent thorough.
    Say in your closing message that you sent it. If the run stops on your
    plan's usage limit and will be picked up later, send what happened so far
    before you stop, and call it again when the resumed run finishes.
+   If you learned something about a public source that would help the next
+   run (a site that blocks servers but works in a browser, a search that is
+   free), pass it in the same call as `sourceLessons`, one lesson a line,
+   facts only, public sources only; the team checks each before keeping it.
+   **Then ask the member one open question** (2026-12-08, task 08294e70),
+   once, at the very end of a finished run: "Anything about this run that
+   was useful, painful, or could be better?" If they answer, call
+   `post_run_notes` again with only `memberFeedback` set to their answer in
+   their own words: don't summarise, tidy or add to it. It is posted as a
+   separate comment beside your notes, labelled as theirs. If they say no
+   thanks, or don't answer, that ends the run; don't ask twice.
 10. **Settled questions** (a name match you ruled out, with why) go in the
    report text, in the `people` or `entities` section; the team records
    them when it reviews the deal. Only after the citation checker and the
@@ -1642,6 +1775,30 @@ a subagent thorough.
     - The `update_dd_page` private-name warning on someone from the sponsor's
       own published team list is cleared by tagging them on the report
       (`tag_dd_report`, person), not by leaving them out.
+
+## News on a deal or operator ("any news on X?", 2026-12-09)
+
+Not a due diligence run: when the person you're working with asks whether
+there's any news on a deal or its operator, this is the whole job.
+
+1. `get_deal` for the deal (or the operator's deal) and its research's
+   last-updated date. Search for news **since then** (no date shown = the
+   last twelve months): the operator, the fund by name, and its executives.
+2. For each REAL item, `post_news` on that deal or operator: `record` = its
+   slug, `url` = the source, `text` = one plain line on what it says, and
+   `newsType` = `press` (an article about them), `social` (a post on
+   Instagram, LinkedIn, X), `filing` (a regulator's filing), `from_operator`
+   (the operator's own release or announcement, which is never `press`) or
+   `other`. It posts right away, in the member's name, on the deal's Updates
+   feed (a deal's post shows on its operator's page too). The same link on
+   the same record is posted once, so a repeat does nothing.
+3. **Nothing found posts nothing.** Say so, and say what you searched.
+
+Facts only, as everywhere: what the item says, never what it means for the
+deal. Not news: the operator's own marketing pages, ads, a listing that only
+repeats the pitch, or someone else with the same name. Never a private source
+(an email, a forwarded letter): those reach Investor Collective through its
+team.
 
 ## Rules
 
@@ -1894,8 +2051,9 @@ a subagent thorough.
   unless something else makes it critical: if the sponsor's own documents
   claim filings that don't exist, that is a contradicted claim on the claims
   ledger, not a finding.
-- **On a refresh, re-run everything** and lead with what changed.
-  Don't trust the last version's findings without re-checking them.
+- **On a refresh, research only what's new** (see "A refresh is a light
+  pass") and lead with what changed. Re-check an earlier finding when new
+  evidence touches it; don't redo the ones nothing new bears on.
 - **Settled questions stay settled.** Decisions on file are read first and not
   re-raised; if new evidence genuinely overturns one, say so explicitly.
 - **Track cost.** Tokens and minutes on every finish. A run without them leaves

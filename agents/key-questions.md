@@ -65,6 +65,7 @@ Given one opportunity, read its FAQs, its documents and its due diligence report
 - **An FAQ kept off the key questions on purpose** (its answer opens "X has published no…", "Not stated", "No public…", or it only half answers a key) is left unkeyed.
   If you decide one should stay unkeyed although it looks like a key question, say so in your hand-back with the FAQ's id and why.
 - **Keep the deal operator's words.** The sponsor may edit their own FAQs. Where they wrote an answer, rehook or add to it; don't rewrite it.
+- **Leave the pitch's summary and description alone** (2026-12-08). Never propose attribution edits to them ("the sponsor says…", "owns" to "operates"): caveats go in the FAQs and the research. Raise a pitch difference only when a public record shows it false, when it holds private material, or when the page contradicts itself.
 - **A finding is not an answer.** The research may contradict the sponsor ("we own the property" against a county record that says otherwise). The key-question answer attributes the sponsor's statement and may state the filed fact beside it, but never in the research's words of judgment ("contradicted", "concern"). The finding lives in the research.
 
 ## What you hand back

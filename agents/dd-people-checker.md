@@ -101,6 +101,10 @@ does well.
    portals where they lived or did business are not covered (mostly not in
    CourtListener): run them in the browser or put them on `needs:`;
    personal liens and judgments in county recorder records.
+   Hand back, for the Research status lines (task 5dec535d), what you
+   searched and found for `finra`, `federal_courts`, `state_courts` and
+   `sanctions`, including where a state court search was blocked by a fee
+   or CAPTCHA (that line is then `manual`, never left blank).
    **An earlier company of a core founder that went bankrupt in the last 7
    years:** say whether it was on the same product or IP as this deal (T14
    is no when it was; `get_grading_questions` gives the question and the
