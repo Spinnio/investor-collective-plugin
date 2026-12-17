@@ -21,7 +21,7 @@ Setup, step by step: [members.investorcollective.io/research-with-ai](https://me
 
 ## Your data
 
-Investor Collective receives only the requests Claude makes to its tools, never the rest of your conversation, your files or your other connectors. It keeps the research your Claude adds, credited to you, and a short log of which tool ran on which opportunity. Details: [investorcollective.io/privacy](https://investorcollective.io/privacy).
+Investor Collective receives only the requests Claude makes to its tools, never the rest of your conversation, your files or your other connectors. At the end of a run Claude asks whether it may send the team a short note on how the research went (tools that failed, sources that were blocked), and sends it only if you say yes; it never includes your messages, a summary of the conversation or your files. If you answer its closing question about the run, your answer is passed to the team as written. It keeps the research your Claude adds, credited to you, and a short log of which tool ran on which opportunity. Details: [investorcollective.io/privacy](https://investorcollective.io/privacy).
 
 ## License
 

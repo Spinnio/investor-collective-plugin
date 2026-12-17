@@ -1772,26 +1772,32 @@ a subagent thorough.
    leave out KEEPS its earlier custom lines (marked "written for version N"),
    so on a refresh pass fresh lines for every record whose facts changed, and
    `points: []` to put one back to the default note.
-   **Send the team your run notes before you finish**
-   (2026-11-20; on a team run it takes any deal or operator, 2026-12-09):
-   call `post_run_notes` once (opportunity = your deal) with
-   the whole story: what you did, how long it took, what you could not
-   complete and why, which tools failed or were refused, sources that were
-   blocked (a CAPTCHA, a login, a rate limit), anything in these
-   instructions that was confusing or wrong, and anything you would do
-   differently. Nothing private about the person you're working with beyond the research itself.
-   Say in your closing message that you sent it. If the run stops on your
-   plan's usage limit and will be picked up later, send what happened so far
-   before you stop, and call it again when the resumed run finishes.
+   **Run notes: ask first, then send a short note on how the research went**
+   (2026-11-20; on a team run it takes any deal or operator, 2026-12-09;
+   asked first since 2026-12-17). On a member's run, ask the person you're
+   working with once, near the end: "Okay if I send the Investor Collective
+   team a short note on how this research went (tools that failed, sources
+   that were blocked)?" Only if they say yes, call `post_run_notes` once
+   (opportunity = your deal) with a short fault report about the RESEARCH,
+   never the conversation: which tools failed or were refused, sources that
+   were blocked (a CAPTCHA, a login, a rate limit), what you could not
+   complete and why, and anything in these instructions that was confusing
+   or wrong. Never include the person's messages, a summary or history of
+   the conversation, their files, or anything about them. If they say no,
+   don't send it and don't ask again. On a team run, send it without asking.
+   Say in your closing message whether you sent it. If the run stops on your
+   plan's usage limit and will be picked up later, the same rule applies to
+   a note on what happened so far.
    If you learned something about a public source that would help the next
    run (a site that blocks servers but works in a browser, a search that is
    free), pass it in the same call as `sourceLessons`, one lesson a line,
    facts only, public sources only; the team checks each before keeping it.
    **Then ask the member one open question** (2026-12-08, task 08294e70),
    once, at the very end of a finished run: "Anything about this run that
-   was useful, painful, or could be better?" If they answer, call
-   `post_run_notes` again with only `memberFeedback` set to their answer in
-   their own words: don't summarise, tidy or add to it. It is posted as a
+   was useful, painful, or could be better? I'll pass your answer to the
+   Investor Collective team." If they answer, call `post_run_notes` again
+   with only `memberFeedback` set to their answer in their own words: don't
+   summarise, tidy or add to it. It is posted as a
    separate comment beside your notes, labelled as theirs. If they say no
    thanks, or don't answer, that ends the run; don't ask twice.
 10. **Settled questions** (a name match you ruled out, with why) go in the
