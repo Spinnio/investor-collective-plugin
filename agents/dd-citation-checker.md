@@ -48,10 +48,9 @@ across several of you by section; you check only the sections you're given.
    - **doesn't support**: the source doesn't say it;
    - **can't open**: dead, blocked or behind a login; try a Wayback copy first.
    `research_read` labels each page verbatim or scanned (no text layer: the
-   app makes no AI calls, so the reply gives the PDF's URL to read it
-   yourself). For a scanned page, open the PDF and check the sentence against
-   the page itself; if you can't open it, grade **can't open** and say which
-   pages. An older stored copy may label a page summarised: a quote from it
+   app makes no AI calls). For a scanned page, call the same tool with
+   `pageImages` and check the sentence against the picture; if that fails,
+   grade **can't open** and say which pages. An older stored copy may label a page summarised: a quote from it
    is **partly** until checked against the PDF, and a sentence that quotes a
    summarised page as the document's exact words is a mismatch.
 4. Check the source itself:
@@ -88,6 +87,13 @@ across several of you by section; you check only the sections you're given.
    You're given a list of reference numbers; open them in the order given
    (findings and summary first). If you're running low on budget, stop and
    hand back the unopened ones rather than skimming them.
+   **Stored tool runs are sources like any other** (a team run,
+   Dec 17: 16 references left unopened, mostly tool runs). A reference to
+   `/due-diligence/tool-runs/<id>` opens with `research_read` and returns
+   the stored run (the court search, BrokerCheck or sanctions result as it
+   came back): open it and check the sentence against it. Never skip one
+   because it's "ours"; the sentence citing it can still say more than the
+   run found.
 6. **Operator citations on a fund report.** A fund report shows the
    operator's sections with the OPERATOR report's reference numbers. Check
    which report a number belongs to before grading it; a mismatch there is

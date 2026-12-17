@@ -94,7 +94,8 @@ someone.
    - A risk the sponsor discloses in its own offering documents is not a
      Critical by itself (a filing problem is Disclosure, Minor) unless a rule
      makes it one.
-   - Arithmetic we did is labelled INFERENCE.
+   - Arithmetic we did says so in plain words ("By our arithmetic, …"), never an
+     INFERENCE tag or a bracketed label.
    - No figure from a newsletter or our own notes in member text.
    - Private individuals in a docket caption are named by role only.
 8. Hand back.

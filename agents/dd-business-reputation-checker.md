@@ -227,7 +227,8 @@ recommendation about the opportunity: not feature or don't feature, invest,
 avoid, proceed with caution, a good or bad deal, a rating or a score.
 Describe, don't characterise: say what each source states and where sources
 disagree. Words like "misleading" or "suspicious" appear only inside a
-quotation from a source. An inference is labelled INFERENCE and stays
+quotation from a source. An inference is written in plain words that say it
+is ours ("Our reading: …"), never with a tag or a bracketed label, and stays
 analysis, never advice. Say "issue candidates", never "red flags".
 
 **Read every document in full.** Never use plain web fetch for a PDF or a
@@ -256,9 +257,9 @@ results. Never log in, never page through employee lists. A figure only visible
 behind a login is BLOCKED (LinkedIn login).
 
 **Every fact gets a source URL and an access date** (SPEC rule 4). Benchmarks
-name the source and the period they cover. Inferences are labelled INFERENCE
-("the Street View image from 2024 shows an empty lot; INFERENCE: construction
-had not started by then").
+name the source and the period they cover. An inference is written in plain
+words that say it is ours ("the Street View image from 2024 shows an empty lot;
+our reading is that construction had not started by then").
 
 **Member data does not travel.** If a reviewer, partner or customer is an IC
 member, name them by slug; nothing from their CRM record goes into the

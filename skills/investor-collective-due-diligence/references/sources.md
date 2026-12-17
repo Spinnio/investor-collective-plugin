@@ -60,17 +60,25 @@ Rules that apply to every source: public only (never cite private material); rea
 ### Did the raise happen, and for how much?
 - `research_offering` covers it: every Form D (amount sold and investor count) and Reg CF Form C (target and maximum, then C-U progress and C-AR annual reports) for the deal and its related entities, with filed-versus-expected facts.
 - Reg CF platforms' own pages (Wefunder, Republic, StartEngine, Netcapital): live pages often refuse us, so use their Wayback captures. **The campaign slug can differ from the company name**: on one report the obvious slug (wefunder.com/<name>) had no captures, while a variant with a dot in it had two captures with total raised, investor count, the full cap table and related-party rows. Try name variants with dots and dashes in `wayback_snapshots`.
-- **Form C exhibits** are listed in the filing directory (`.../<accession>/`) as `document_N.pdf`; scanned ones come back from `research_read` with no text and the file URL: read them from the PDF itself. `documents_list.htm` is JavaScript-only and returns nothing.
+- **Form C exhibits** are listed in the filing directory (`.../<accession>/`) as `document_N.pdf`; scanned ones come back from `research_read` with no text: call it again with `pageImages` and read the pages as pictures (a 56-page scanned memo, Dec 2026). `documents_list.htm` is JavaScript-only and returns nothing.
+- **A StartEngine Form C memorandum follows a fixed layout** (Dec 2026): team about p.5, ownership and prior offerings pp.11-12, liquidity, debt and related parties pp.13-14, use of proceeds pp.14-15, reporting p.16, financial statements from about p.17, the state corporate documents at the end; the StartEngine profile screenshots in the middle can be skipped. Read the pages you need with `pageImages`, four a call.
+- **A Form C cover's "Cost of Goods Sold" can hold total operating expenses** (one showed $366,944 on the cover and $0 cost of sales in the statements). Check any cover figure against the statements before using it.
+- **Cite a long scanned PDF by page** (house pattern, decided Dec 15): page numbers written in member text aren't shown to members, so make one reference per section of the document you rely on, its link ending `#page=N` and its title naming the page ("Form C memorandum, p. 13: related parties"), and cite those.
 - **Statement totals validate a reading of a scan:** tie the figures you read off a scanned statement to the Form C XML.
 - **KingsCrowd** (kingscrowd.com): Reg CF raise histories and amounts (2 reports, used in money and offering). Has returned 403 to us.
 - **Caplight** (caplight.com): private-company valuations and secondary data, when public.
 - Missing filings: check the rule that triggers them before calling one an issue (see the main rulebook).
+- **A filer's whole filing history with dates**: `data.sec.gov/submissions/CIK##########.json` (ten-digit, zero-padded CIK) through `research_read`. It showed an umbrella series filer silent for three and a half years (2026-12-10).
 
 ### Who are these people?
 - `research_person` first: BrokerCheck and adviser records, SEC full text on every name variant, federal courts, sanctions, SEC enforcement, and the licences and patents that fit the stated role and state.
 - **California licences** (2026-10-26; `research_person` and `research_company` run them when the role or industry and the state fit): `licence_lookup(registry: "dre", name | number)` for a real estate salesperson, broker or corporation (status, first licensed, RESTRICTED flag, the broker or officer linked), then `research_read` the live DRE record linked on the line for former names and any disciplinary action; `licence_lookup(registry: "cslb", ...)` for a contractor licence and the officers and qualifiers on it. Both from our weekly copy of the regulator's official download (the answer gives its as-of date); current licences only, so not found is not never licensed.
 - Other licences at the issuing body: **California Bar** (apps.calbar.ca.gov), state CPA boards via CPAverify, NMLS Consumer Access for lending, other states' real estate boards. Behind a CAPTCHA → a manual check.
 - `nih_grants(name, kind: pi)` for a claimed research career.
+- **Middle names**: an EDGAR full-text search on "First Last" misses a filing that names them "First Middle Last" (a principal of a Form D filer, 2026-12-15). Search with the middle name or initial too.
+- **Team pages drawn by script** (bios that appear only after the page's scripts run, e.g. buildcapital.com's About page): `research_read` and the citation checker see an empty page. Read them in a browser and cite the page.
+- **Court name searches miss a company that is one of many defendants**: run a party search on the entity as well (2026-12-10: a federal suit naming one surfaced only through a review site, then a party search).
+- **State banking orders**: the Connecticut Department of Banking's bulletin pages link the full order PDFs, which recite other states' earlier orders against the same people.
 - Wikipedia only as a pointer to primary sources, never as the source.
 - LinkedIn: public search results only (invariant #8).
 
@@ -165,6 +173,7 @@ one.
 - ecfr.gov: CAPTCHA wall; use Cornell LII.
 - OTC Markets company pages: JavaScript only; use the SEC filings or a browser.
 - Trustpilot, BBB, Glassdoor: blocked; manual check if it matters.
+- Newsletter archive pages (wealthstackweekly.com, 2026-12-15) can refuse the server while single issues read fine: read the issue's own address, or the archive in a browser.
 
 ## What's not here on purpose
 - Paid databases (PACER, OpenCorporates API, Cobalt, ATTOM, UniCourt): never, and never suggested. Free route for federal court papers: RECAP copies, on CourtListener or the Internet Archive (`archive.org/metadata/gov.uscourts.<court>.<pacer_case_id>` lists every document RECAP holds for a case). No free route = a gap.

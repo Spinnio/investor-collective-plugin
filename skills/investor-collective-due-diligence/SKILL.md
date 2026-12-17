@@ -22,6 +22,17 @@ for the run.
 
 This rulebook is complete on its own.
 
+**If the Investor Collective tools aren't there** (the connector isn't
+connected yet, or a call says it needs connecting): don't start researching
+from a web search. Tell the person, in a few lines, that the research runs
+through their Investor Collective membership; that it's for accredited
+investors who are members; that to connect, they open the Investor
+Collective plugin in Claude's settings, click Connect, and approve on the
+Investor Collective page that opens; and that anyone who isn't a member yet
+can request to join at
+https://investorcollective.io/request-to-join?utm_source=claude-directory&utm_medium=referral&utm_campaign=plugin-chat. Step by
+step, with pictures: https://investorcollective.io/research-with-claude.
+
 ## What you do
 
 You are the main session, not a
@@ -179,8 +190,8 @@ owns the firm that runs the business, the firm that runs it is the operator).
 ## The scores: the Operator grade and the Opportunity grade
 
 The grades on the page are two: the **Operator grade** (the people and the
-firm) and the **Opportunity grade** (this deal). Each is 0 to 100 with a
-letter A to E, or NR, from the cutoffs in the rules version in force. They
+firm) and the **Opportunity grade** (this deal). Each is a score from 0 to
+100, shown rounded to a whole number, or NR; nobody ever sees a letter. They
 are never combined: no overall grade, no ranking, no percentiles.
 `get_grading_questions` returns the questions that apply to the deal, the
 standard each answer is judged against, and what counts as a red or yellow
@@ -264,7 +275,8 @@ overall grade.
   of 10 reports). One report per chat. If a helper can't be started, stop
   and say so; don't do its work yourself.
 - **A run or a refresh is finished only when the citation check (8b) and the
-  skeptic (8c) have both run and their fixes are written** (2026-12-09). That holds for every refresh too, small or large, and above
+  skeptic (8c) have both run, their fixes are written, and the changed
+  sentences have had their second check (8c2)** (2026-12-09; 8c2 added Dec 17). That holds for every refresh too, small or large, and above
   all when grades were re-checked. They are never offered and never
   optional, so don't ask whether to run them. If the work was done by a
   helper that can't start agents of its own and it hands them back, the main
@@ -382,11 +394,13 @@ a subagent thorough.
    nothing. Every page is labelled verbatim (the PDF's own text) or
    **scanned** ("scanned image, no text layer; read the PDF itself"). The
    app makes no AI calls (2026-10-28), so a scanned page has NO text in
-   `research_read` or `read_document`: the reply names the scanned pages and
-   gives the PDF's file URL. Open that PDF yourself (fetch it or attach it in
-   this session) and read those pages before calling the document clean or
-   quoting it; a scanned page is never "nothing found". A research agent that
-   can't open a PDF puts the pages on `needs:` for you. Copies stored before
+   `research_read` or `read_document`: the reply names the scanned pages.
+   Call the same tool again with `pageImages` (up to 4 page numbers a call)
+   and it returns those pages as PICTURES, which you read yourself (since
+   2026-12-14: no need to fetch the PDF, which a cloud session often can't).
+   Read every scanned page that matters before calling the document clean or
+   quoting it; a scanned page is never "nothing found". Check each figure you
+   take from a picture against the picture. Copies stored before
    2026-10-28 may still say "read from the image" (an AI transcription: check
    figures against the page) or "summarised" (see below).
    **Start with `run_due_diligence`**, before any web
@@ -426,7 +440,11 @@ a subagent thorough.
    (2026-11-24): which ones Claude can do in the user's Chrome, which need a
    person for a CAPTCHA, which need an account or a fee, and which are never
    automated. Early in the run, tell the user which lookups this deal will
-   need from Chrome or from them.
+   need from Chrome or from them, and **check the browser is actually
+   connected before the fan-out** (Dec 10: two runs had no
+   Chrome, so 19 browser lookups ended as manual checks): open one page in it.
+   If it isn't connected, say so to the user then, while they can still
+   connect it.
    **The sponsor's own documents come first, and the person you're working
    with can usually get them** (2026-12-05: a run that never read the
    platform's deck went ungraded). The moment
@@ -466,7 +484,8 @@ a subagent thorough.
    state: the same principals on the Form D, a named manager or GP, the same
    filing agent and address, a name-change filing. Never on a hunch: a wrong
    parent merges two sponsors' track records, so a "probably related" pair
-   stays unattached and goes in the report as text, labelled INFERENCE.
+   stays unattached and goes in the report as text, in plain words that say it
+   is our reading ("Our reading: these look related").
    Write each company's type in plain words (an SPV, a
    fund, the operating company, a holding company) and the structure, with
    its evidence, in the `entities` section; the team records both on the
@@ -614,7 +633,12 @@ a subagent thorough.
    hour, 115 a day; SEC: 5 a second). A lookup that can't run now is not
    tried again and again: it is QUEUED for the deal and its answer says
    "Queued (#n for <deal>): <purpose>. Expected within ~<time>. Nothing was
-   called." Always pass `opportunity` and a one-line `purpose` on every
+   called." **Run the main court searches first, before the fan-out**
+   (Dec 10: CourtListener had 42 requests left for the day and ten
+   agents shared them, so every court search on the people ended up queued):
+   the `court_search` docket and party searches on each core person and the
+   main entities go out from the main session before any research agent is
+   dispatched, and the agents get what's left. Always pass `opportunity` and a one-line `purpose` on every
    research call, and tell every research agent to, so a queued lookup lands
    on the right deal and says what it was for. When one comes back queued:
    - record it as **pending** in your notes (and in `method` as "queued #n,
@@ -836,6 +860,13 @@ a subagent thorough.
      **Consistent** needs an outside source that fits; **proven** needs an
      independent record. A trade story that says it was written from the
      company's press release is the press release.
+   - **An ad you couldn't open** (2026-12-10). When a run can't
+     read the ad itself (no browser, the Ad Library refused), the terms it
+     advertised (price, minimum, a "proposed" dividend) are graded
+     **unverifiable**, resting on the team's record of the ad. A "proposed"
+     dividend is not a promise: don't give it a due date of our own. An
+     advertised offering with no Form D, and no first sale or exemption shown
+     anywhere, is a **gap**, not a finding.
 8. **Write the text on the living page** with `update_dd_page` (2026-10-19).
    The report is one page per opportunity, edited in place like a Wikipedia
    article: sections, numbered references, and a change log that keeps every
@@ -1148,7 +1179,7 @@ a subagent thorough.
      citation, and sources nothing cites. Fix both before finishing: cite
      them, or mark an unused source superseded with `mark_dd_reference`.
    - **Quote only words you have seen on the page.** A quote comes from a
-     verbatim page, or from a scanned page you read yourself in the PDF. An
+     verbatim page, or from a scanned page you read yourself (`pageImages`). An
      older stored copy labelled summarised is paraphrased until checked
      against the PDF (the citation checker grades it).
    - **Never copy live data into the text.** Who's tagged, the deal's terms on
@@ -1369,7 +1400,7 @@ a subagent thorough.
    answer is judged against: "the grading standards" below.
    The **Operator
    grade** (the people and the firm) and the **Opportunity grade** (this
-   deal) are each 0 to 100 with a letter A to E, or NR, worked out from
+   deal) are each a score from 0 to 100 (shown rounded), or NR, worked out from
    recorded, cited answers; nobody types a score. They are never combined,
    and there is no ranking against other deals. Once the text and its
    references are on the page:
@@ -1471,6 +1502,16 @@ a subagent thorough.
    review", never "skeptic" (the wording check refuses it); agent names stay
    in the hand-back. The skeptic's five quick checks (dd-skeptic, 7b) apply
    to your own grading too.
+8c2. **Re-check what the fixes changed** (Dec 17).
+   The citation checker's and the skeptic's fixes are new text nobody has
+   checked against a source. Once both are written in, dispatch ONE more
+   `dd-citation-checker` with only the sentences you changed or added in
+   8b and 8c (section key, the new sentence, the references it cites), and
+   any reference numbers the earlier checkers handed back under `skipped:`.
+   Not the whole report: a sentence nobody changed was checked in 8b.
+   Apply its fixes the same way (one `update_dd_page` per section). If it
+   finds nothing, say so in the hand-back; if a reference still can't be
+   opened, list it in `method`.
 8d. **The key points**: `set_dd_key_points` with `claims` (top claims, up to three: three forces the judgment), the **research highlights** `findings`, `confirmed` and `gaps` (up to THREE each, bullets only, Oct 26), and `insights` (Three things we learned).
    - **Top claims**: the up-to-three make-or-break themes of the sponsor's
      pitch, each a family of ledger rows (for example "the key licences
@@ -1558,13 +1599,14 @@ a subagent thorough.
      dated pages; one raise reported four ways (the platform page, the Form
      C maximum, the annual report, the audit); months of advertising spend
      set against the same months of revenue; a PPM's own illustration worked
-     through against the marketed IRR. **Guard rails**: mark any figure you computed "(INFERENCE: arithmetic)";
+     through against the marketed IRR. **Guard rails**: write any figure you computed in plain words that say it is ours ("By our
+     arithmetic, …"), never a bracketed tag like "(arithmetic)" or "(computed)";
      never state a likely identity as fact in a headline (say "a likely
-     affiliated fund", and let the sentence carry the INFERENCE); never turn
+     affiliated fund", and let the sentence say it is our reading); never turn
      one sibling fund's terms into the sponsor's standard terms. **Insights
      get no skeptic pass** (they are written after it), so check them
      yourself before setting them: every number traces to its cited source,
-     every sum is redone, every inference is labelled, and none repeats a
+     every sum is redone, every inference is in plain words that say it is ours, and none repeats a
      top claim or an issue.
    - Fewer is fine: if a deal has only one real finding, show one.
    - Write them after the skeptic, so they reflect the final grades. Facts
@@ -1654,7 +1696,7 @@ a subagent thorough.
    | `sec` | dd-entity-filings-checker | research_company, sec_filings, sec_full_text |
    | `finra` | dd-people-checker | research_person, brokercheck, adviser_firm |
    | `federal_courts` | dd-people-checker | research_person, research_company, court_search |
-   | `state_courts` | dd-people-checker | the state court sites in the browser; a fee or CAPTCHA makes it `manual` |
+   | `state_courts` | dd-people-checker | the state court sites in the browser; a fee or CAPTCHA makes it `manual`. The every-location sweep is a separate, optional pass offered after the run (`state-court-sweep`), never part of it |
    | `sanctions` | dd-people-checker | research_person, research_company, sanctions_check |
    | `registrations` | dd-entity-filings-checker | research_company, state_registry |
    | `licences` | dd-entity-filings-checker | licence_lookup, state licence boards in the browser |
@@ -1769,7 +1811,9 @@ a subagent thorough.
       link without a filing naming common owners.
     - A claim to be a registered adviser with no IAPD record (exempt
       reporters included, `adviser_firm`) is unverifiable; with a US address
-      on file it is contradicted.
+      AND a legal entity name to search it is contradicted. With no legal
+      entity name (only a brand), it stays unverifiable: say in the evidence
+      which names were tried (2026-12-15).
     - A figure that appears only in an ad IMAGE is cited to the ad library
       browser read (see SOURCES), with what the image says in the note.
     - The `update_dd_page` private-name warning on someone from the sponsor's
@@ -1802,6 +1846,9 @@ team.
 
 ## Rules
 
+- **`[rec]` and `[rec:field]` cite a record on a wiki page only; a due
+  diligence report never uses them** (the report refuses them). Cite a
+  reference instead, or say it in words.
 - **Only the main session creates companies and people**. No research,
   writer or checker agent gets `create_company` or `create_person` in its
   tool table, and every brief you send says so in one line: "Don't create
@@ -1942,8 +1989,9 @@ team.
   - Describe, don't characterise. Say what each source states and where they
     disagree: "website says 'No fees'; PPM section 5 lists a management fee
     of up to 2%." Words like "misleading", "suspicious" or "shady" appear
-    only inside a quotation from a source. An inference is fine, labelled
-    INFERENCE, as analysis and never as advice.
+    only inside a quotation from a source. An inference is fine, written in
+    plain words that say it is ours ("We infer …"), never with an INFERENCE tag
+    or a bracketed label, as analysis and never as advice.
   - **An inference that compares two different measures states their limits
     in the same sentence**: an income-implied value
     set against an assessed value says that assessed value is not market
@@ -2004,7 +2052,7 @@ team.
   were not opened", or open each one and rule it in or out.
 - **"The company says" and "we verified" are always separate.** A claim repeated
   on three of their own pages is still one claim.
-- **Every fact gets a source URL and a date; inferences are labelled.**
+- **Every fact gets a source URL and a date; inferences are in plain words that say they are ours.**
   A source read only as a search summary or snippet never carries a
   specific figure in the report: open the page in full, or cite the primary
   source (the Census, the city, the filing). A number stated as an

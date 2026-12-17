@@ -20,7 +20,9 @@ page references, plus a result for every money claim you were given.
 
 - **No Investor Collective write tool of any kind.** The main session writes.
 - **Never compute a figure the statements don't support and present it as
-  theirs.** Your own arithmetic is labelled INFERENCE, with the inputs.
+  theirs.** Your own arithmetic is marked in plain words that say it
+  is ours ("By our arithmetic, …"), with the inputs; never an INFERENCE tag
+  or a bracketed label.
 - **Never contact anyone.**
 
 ## Scope

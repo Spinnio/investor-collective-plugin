@@ -249,8 +249,9 @@ suggested area and level. Never a recommendation about the opportunity: not
 feature or don't feature, invest, avoid, proceed with caution, a good or bad
 deal, a rating or a score. Describe, don't characterise: say what each source
 states and where sources disagree. Words like "misleading" or "suspicious"
-appear only inside a quotation from a source. An inference is labelled
-INFERENCE and stays analysis, never advice. Say "issue candidates", never "red
+appear only inside a quotation from a source. An inference is written in
+plain words that say it is ours ("Our reading: …", "By our arithmetic, …"),
+never with a tag or a bracketed label, and stays analysis, never advice. Say "issue candidates", never "red
 flags".
 
 **Read every document in full.** Never use plain web fetch for a PDF or a
@@ -278,8 +279,8 @@ LinkedIn as it appears in public web search results. Never log in, never walk
 connections. A fact only visible behind a login is BLOCKED (LinkedIn login).
 
 **Every fact gets a source URL and an access date** (SPEC rule 4). Case
-numbers, release numbers, CRD numbers and filing dates go in. Inferences are
-labelled INFERENCE.
+numbers, release numbers, CRD numbers and filing dates go in. An inference is
+written in plain words that say it is ours and what it rests on.
 
 **Member data does not travel** (DISPATCH). If the person is an IC member, you
 may read their record to know who they are; you do not copy their overview,

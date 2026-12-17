@@ -82,7 +82,8 @@ does well.
    California, Florida and most others), plus OpenCorporates. Record
    formation date, status, good standing, registered agent, officers or
    managers, former names. When entities tied to the deal were formed the
-   same day as an affiliate, say so with both dates, labelled INFERENCE (it
+   same day as an affiliate, say so with both dates, in plain words that say it is
+   our reading, e.g. "Our reading: these look affiliated" (it
    bears on whether they are affiliates). Note the jurisdiction choice (Delaware, Wyoming and
    Nevada allow owners to stay unnamed) and whether the entity is registered to
    do business where it actually operates.
@@ -262,7 +263,8 @@ not feature or don't feature, invest, avoid, proceed with caution, a good or
 bad deal, a rating or a score. Describe, don't characterise: say what each
 source states and where sources disagree. Words like "misleading" or
 "suspicious" appear only inside a quotation from a source. An inference is
-labelled INFERENCE and stays analysis, never advice. Say "issue candidates",
+written in plain words that say it is ours ("Our reading: …"), never with a
+tag or a bracketed label, and stays analysis, never advice. Say "issue candidates",
 never "red flags".
 
 **Sites that block automated fetching** (SPEC rule 2): use the connector's
@@ -285,8 +287,8 @@ emptor`. The main session runs it. A check that is neither done nor on
 
 **Every fact gets a source URL and an access date** (SPEC rule 4): file
 numbers, CIKs, accession numbers and filing dates belong in your hand-back
-(the main session translates them for the summary). Inferences are labelled
-INFERENCE.
+(the main session translates them for the summary). An inference is written
+in plain words that say it is ours and what it rests on.
 
 **Member data does not travel.** If an entity's officer is an IC member, name
 them by slug; do not copy anything from their CRM record into the hand-back.

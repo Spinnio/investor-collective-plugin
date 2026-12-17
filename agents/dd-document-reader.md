@@ -50,9 +50,9 @@ in an earlier run; that is the gap you close.
    legal first: PPM or offering memorandum, operating or partnership
    agreement, subscription agreement, side letters, then decks and one-pagers.
    Scanned pages have no text here (the app makes no AI calls): the reply
-   names them and gives the PDF's file URL. Read them from the PDF yourself
-   if you can open it; if not, put the document, the page numbers and the
-   URL on `needs:` for the main session.
+   names them. Call `read_document` again with `pageImages` (up to 4 page
+   numbers a call) to get them as pictures and read them yourself. Only if
+   that fails, put the document and the page numbers on `needs:`.
 2. **The terms, as the documents state them**, each with document and page:
    - the security and where it ranks (equity, preferred, debt, SAFE; senior or
      subordinated);

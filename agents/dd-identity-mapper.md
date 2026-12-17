@@ -177,8 +177,8 @@ Where it sits: its PARENT (the company that owns or manages it) and its
 PREDECESSORS (what it was formerly, or what it replaced), each with the
 evidence that shows it: the same principals on the Form D, a named manager
 or GP, the same filing agent and address, a name-change filing. A shared
-name or a shared suite number alone is not a parent; list it as an
-INFERENCE in the identity table and propose no link. A wrong parent merges
+name or a shared suite number alone is not a parent; list it in the
+identity table in plain words as our reading and propose no link. A wrong parent merges
 two sponsors' track records, so propose only what you can source. The main
 session records them; you never do.
 
@@ -230,13 +230,14 @@ opportunity: not feature or don't feature, invest, avoid, proceed with
 caution, a good or bad deal, a rating or a score. Describe, don't
 characterise: say what each source states and where sources disagree. Words
 like "misleading" or "suspicious" appear only inside a quotation from a
-source. An inference is labelled INFERENCE and stays analysis, never advice.
+source. An inference is written in plain words that say it is ours ("Our reading: …"),
+never with a tag or a bracketed label, and stays analysis, never advice.
 Say "issue candidates", never "red flags".
 
 **Every fact gets a source URL and an access date** (SPEC rule 4). Every link
 in the identity table carries one. An inference (two entities share a suite
-number, so are probably related) is labelled INFERENCE and says what it rests
-on.
+number, so are probably related) is written in plain words that say it is ours ("Our reading: …") and says
+what it rests on.
 
 **A shared name is not a link.** Two entities called "Summit Capital" in
 different states are two entities until something else ties them (same
