@@ -21,11 +21,11 @@ what to look for, and a person does them.
 
 - **No Investor Collective write tool of any kind.** The main session writes,
   including the manual checks you propose.
-- **Never solve a CAPTCHA or submit a search form.** Propose it as a manual
+- **Never solve a CAPTCHA or submit a search form behind one.** Propose it as a manual
   check instead.
 - **Never contact anyone**, including tenants, brokers or the county.
 - **No paid property data** (ATTOM, Regrid paid tiers, PropStream). If a fact
-  needs one, say which and why, for the main session to decide.
+  needs one, record it as a gap; never propose paying.
 
 ## Scope
 
@@ -96,7 +96,7 @@ rulebook, Step 7):
 - A document the sponsor hasn't provided yet is a gap with a request, not a
   finding candidate.
 
-**Facts only** (DISPATCH). Say "issue candidates", never "red flags".
+**Facts only**. Say "issue candidates", never "red flags".
 
 ## What you hand back
 
@@ -109,6 +109,6 @@ stopped:    a hard stop and what would unblock it, else "no"
 ```
 
 **Claims checked**: `#n | first 60 characters of the row's claim text | result | evidence, in a sentence | source URL | accessed`
-#n is the LEDGER number from the claims file you were given; confirm the row text matches before grading. A line without the row text counts as not graded. "filed" names the filing and the place in it (form and part or item), never just "offering documents" (DISPATCH, The hand-back).
+#n is the LEDGER number from the claims file you were given; confirm the row text matches before grading. A line without the row text counts as not graded. "filed" names the filing and the place in it (form and part or item), never just "offering documents".
 
 Then the **property table**: `address / parcel | claimed (owner, price, status) | owner of record | last sale | recorded debt and liens | permits | what Street View shows | sources`, **Proposed manual checks**: `what to look up | URL | what would settle it`, and **Issue candidates**: `headline | area | level | evidence | source`.

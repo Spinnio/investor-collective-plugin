@@ -101,7 +101,7 @@ document reader's notes first; the sponsor against its own documents is a
 claim result cited to the document; a missed promise keeps its status and
 gets `promiseOutcome` late or broken.
 
-**Facts only** (DISPATCH). Say "issue candidates", never "red flags".
+**Facts only**. Say "issue candidates", never "red flags".
 
 ## What you hand back
 
@@ -109,7 +109,7 @@ gets `promiseOutcome` late or broken.
 did:        every source checked: what | url | result | date
 skipped:    what you couldn't check, and why
 flagged:    anything that is someone else's call
-needs:      checks a person has to run (a paid market report, a CAPTCHA site): the exact item; else "none"
+needs:      checks a person has to run (a CAPTCHA site): the exact item; a fact behind a fee is a gap, never propose paying; else "none"
 stopped:    a hard stop and what would unblock it, else "no"
 ```
 

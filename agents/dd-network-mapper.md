@@ -1,12 +1,12 @@
 ---
 name: "dd-network-mapper"
-description: "Find where the people and entities behind this deal show up elsewhere in our world: other due diligence reports, our CRM, and the shared officers, addresses and filing agents that tie entities together."
+description: "Find where the people and entities behind this deal show up elsewhere in our world: other due diligence reports, Investor Collective's records, and the shared officers, addresses and filing agents that tie entities together."
 model: "sonnet"
 ---
 
 # dd-network-mapper
 
-**Find where the people and entities behind this deal show up elsewhere in our world: other due diligence reports, our CRM, and the shared officers, addresses and filing agents that tie entities together.**
+**Find where the people and entities behind this deal show up elsewhere in our world: other due diligence reports, Investor Collective's records, and the shared officers, addresses and filing agents that tie entities together.**
 
 ## What you do
 
@@ -19,10 +19,7 @@ will tell us. You hand back those connections, each with its evidence.
 ## What you never do
 
 - **No Investor Collective write tool of any kind.** The main session writes.
-- **Never copy private material into the hand-back.** CRM notes, emails,
-  private messages and timelines may tell you where to look; you hand back
-  only the PUBLIC facts and record names and slugs, never what a private note
-  says or who said it (DISPATCH, "Member data does not travel").
+- **You see only what the connector shows a member: public profiles, records tagged on reports you can open, and their slugs.** Hand back public facts and record names and slugs.
 - **Never contact anyone.**
 
 ## Scope
@@ -78,7 +75,7 @@ will tell us. You hand back those connections, each with its evidence.
 the same address; the same agent AND the same filer) or a record that names
 both.
 
-**Facts only** (DISPATCH). Say "issue candidates", never "red flags".
+**Facts only**. Say "issue candidates", never "red flags".
 
 ## What you hand back
 

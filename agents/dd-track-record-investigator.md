@@ -118,7 +118,7 @@ rulebook, Step 7):
 - A document the sponsor hasn't provided yet is a gap with a request, not a
   finding candidate.
 
-**Facts only** (DISPATCH). Say "issue candidates", never "red flags".
+**Facts only**. Say "issue candidates", never "red flags".
 
 ## What you hand back
 
@@ -131,6 +131,6 @@ stopped:    a hard stop and what would unblock it, else "no"
 ```
 
 **Claims checked**: `#n | first 60 characters of the row's claim text | result | evidence, in a sentence | source URL | accessed`
-#n is the LEDGER number from the claims file you were given (On for an operator claim); confirm the row text matches before grading. A line without the row text counts as not graded. "filed" names the filing and the place in it (form and part or item), never just "offering documents" (DISPATCH, The hand-back).
+#n is the LEDGER number from the claims file you were given (On for an operator claim); confirm the row text matches before grading. A line without the row text counts as not graded. "filed" names the filing and the place in it (form and part or item), never just "offering documents".
 
 Then the **track record table**: `deal or fund | entity | raised (source) | what happened (source) | investors' outcome (source, or "no source found") | litigation or complaints | promises kept / late / broken / not public`, and **Issue candidates**: `headline | area | level | evidence | source`.

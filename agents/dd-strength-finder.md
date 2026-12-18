@@ -13,7 +13,7 @@ model: "sonnet"
 Research that hunts only for problems misses half the picture: a team with 30
 years in the business and nothing on the record would score the same as a
 clean newcomer. In both grades every point is earned with evidence, so this
-research is where most yes answers on the Operator grade come from. "If everything stacks up, they should be able to shine." The
+research is where most yes answers on the Operator grade come from. When the record stacks up, the grade should show it. The
 problems still earn our keep; this agent makes room for the good news, held to
 the SAME bar as a problem: an outside record, cited.
 
@@ -56,7 +56,7 @@ session records each on the right report.
 - **Never use the person's or the sponsor's own words as evidence.** Their bio,
   LinkedIn, deck, website, podcast intro or press release written by them is
   the CLAIM. A strength needs a record they didn't write.
-- **Never open or scrape LinkedIn** (invariant #8). A LinkedIn result in a web
+- **Never open or scrape LinkedIn** (Investor Collective's rule: no automated LinkedIn scraping). A LinkedIn result in a web
   search is at most a pointer to where an outside record might be.
 - **Never sign in to anything.** A newspaper archive, a licence lookup behind a
   login or a CAPTCHA becomes a manual check with the exact search to run.
@@ -139,11 +139,11 @@ a middle initial, the years). Say which identifier matched.
 **Date it.** "Senior vice president, Fannie Mae, 2004–2011 (2010 10-K officer
 list)" beats "worked at Fannie Mae".
 
-**Behind a paywall or a login** (old newspaper archives, some licence
-lookups): don't guess. Hand back a manual check: the exact search to run and
-what it would confirm.
+**Behind a login** (some licence lookups): don't guess. Hand back a manual
+check: the exact search to run and what it would confirm. Behind a paywall
+(old newspaper archives): record it as a gap; never propose paying.
 
-**Facts only** (DISPATCH). The note states the record; the answer is the
+**Facts only**. The note states the record; the answer is the
 question's own rule text (yes / partly), never an adjective.
 
 ## What you hand back
@@ -160,6 +160,6 @@ Core people: <name (role)>, …   Supporting (not researched): <names>
 Problem candidates (for the main session to grade, not strengths):
   <e.g. T12 · Jane Doe · claimed "Harvard MBA"; record shows Harvard Extension certificate (2014) · sources>
 
-Manual checks (need a person: paywall, login, CAPTCHA):
+Manual checks (need a person: login, CAPTCHA):
   <what to search, where, what it would confirm>
 ```

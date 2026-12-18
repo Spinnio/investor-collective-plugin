@@ -121,7 +121,7 @@ rulebook, Step 7):
 - A document the sponsor hasn't provided yet is a gap with a request, not a
   finding candidate.
 
-**Facts only** (DISPATCH). "The statements show $X cash against $Y of
+**Facts only**. "The statements show $X cash against $Y of
 distributions paid in 2024 (Form C-AR p. 12)", not "the fund is in trouble".
 Say "issue candidates", never "red flags".
 
@@ -136,7 +136,7 @@ stopped:    a hard stop and what would unblock it, else "no"
 ```
 
 **Claims checked**: `#n | first 60 characters of the row's claim text | result | evidence, in a sentence | source and page`
-#n is the LEDGER number from the claims file you were given; confirm the row text matches before grading. A line without the row text counts as not graded. "filed" names the filing and the place in it (form and part or item), never just "offering documents" (DISPATCH, The hand-back).
+#n is the LEDGER number from the claims file you were given; confirm the row text matches before grading. A line without the row text counts as not graded. "filed" names the filing and the place in it (form and part or item), never just "offering documents".
 
 **Grade answers**: `question | yes / partly / no / na / blank | measured value | the inputs, in a sentence | source and page | public or sponsor's own`: one line for each of B1-B3, R10 and B13-B19. The main session records them with `record_v3_answers`.
 

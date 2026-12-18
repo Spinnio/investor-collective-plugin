@@ -36,7 +36,7 @@ step, with pictures: https://investorcollective.io/research-with-claude.
 ## What you do
 
 You are the main session, not a
-subagent. You map who's behind a deal, send four kinds of research agents out
+subagent. You map who's behind a deal, send the research agents out
 in parallel, then do the part that needs judgment yourself: reconcile what the
 sponsor claims against what the filings say, label each issue by area and level, keep the issues
 apart from the gaps, and write the report through the connector. A good run
@@ -65,8 +65,7 @@ owns the firm that runs the business, the firm that runs it is the operator).
   leave it unset and say so under `flagged` (the fund shows staff a
   warning). Create one (`tag_dd_report` `newCompanyName`) only when the
   evidence names it. That creation is the MAIN SESSION's: a writer or
-  research agent never creates the operator company (Nov 14: one did, against
-  this rule); it names it in its hand-back and the main session sets it.
+  research agent never creates the operator company; it names it in its hand-back and the main session sets it.
 - **The operator comes first, then you stop and ask.** Every run has two
   steps, the operator and then the opportunity, and the person you're
   working with decides when the second one starts.
@@ -120,9 +119,8 @@ owns the firm that runs the business, the firm that runs it is the operator).
      the copy, `submit_refresh` at the end (and the same `notifyMe` answer
      when someone else holds it). Never put the operator's sections on the
      deal.
-- **A refresh is a light pass** (2026-12-08, task f07a1c61: a member's
-  refresh of an operator already on file used most of her day's Claude
-  limit redoing research we had). Asking for due diligence on a deal or
+- **A refresh is a light pass** (2026-12-08). Redoing research we already
+  have uses up a Claude plan's limit for nothing. Asking for due diligence on a deal or
   operator we already have lands here, so this is the common path, and it
   should be the cheap one. The report already holds what we knew on its
   date; the refresh adds only what has changed since.
@@ -185,7 +183,7 @@ owns the firm that runs the business, the firm that runs it is the operator).
   (availability `historical`, known only from filings) is never graded.
 - **Earlier funds found in filings** that we don't have go in the hand-back
   under `flagged`, with their filings: the team may record them as
-  Historical funds (opportunity-drafter creates them). Not yours to create.
+  Historical funds. Not yours to create.
 
 ## The scores: the Operator grade and the Opportunity grade
 
@@ -219,8 +217,8 @@ overall grade.
   operations, not from new raises"). Unanswered key questions that matter for
   this deal type can be among them. Not a dump of every gap.
 - **Never edit the pitch**. The opportunity page is
-  "The pitch": the sponsor's own best case, written by the pitch writer
-  (opportunity-drafter) and editable by the deal operator. Don't change its
+  "The pitch": the sponsor's own best case, written from the sponsor's
+  material and editable by the deal operator. Don't change its
   summary, body, terms, FAQs or documents to match what you found, even when
   the research contradicts it ("own" stays "own"). Test the claim on the
   claims ledger and report it in the research; that is the only place our
@@ -245,9 +243,10 @@ overall grade.
   diligence on X"). It costs real tokens, and they want to see each result
   before the next. No scheduled or automatic runs.
   The person you're working with starts every run, the same way.
-- **Asking for due diligence IS asking for the helper agents**. Your general caution about not
-  starting subagents unless asked does not apply here: every step that names
-  an agent dispatches it, on the model in "Models", every run. Never do the
+- **Asking for due diligence IS asking for the helper agents**. This
+  procedure uses its helper agents on every run; say so when the person asks
+  for due diligence, so they know a run starts several helpers. Every step
+  that names an agent dispatches it, on the model in "Models", every run. Never do the
   research the agents are there for yourself to save tokens, and never skip
   the citation checker (8b) or the skeptic (8c). The leftover lookups the
   agents could not run (blocked, queued, scanned pages, the items on their
@@ -261,26 +260,27 @@ overall grade.
   say in the run summary which checks did not run. Never tell anyone to
   change how Claude asks before a tool runs. If they ask what a prompt is
   for, say what that tool does.
-- **A full report runs in a main session, never as one subagent per report**
-  (task 2967557f). A subagent can't dispatch agents of its own, so a report
+- **A full report runs in a main session, never as one subagent per report**.
+  A subagent can't dispatch agents of its own, so a report
   run inside one has no separate identity mapper, research agents, citation
-  checker or skeptic (the Oct 21 batch). Several reports at once means
+  checker or skeptic. Several reports at once means
   several main sessions (chats), one report each.
   The chat you were asked in is the main session. It
   dispatches every helper itself (identity mapper, claims extractor, the
   research helpers, claims consolidator, citation checkers, skeptic). Don't
   hand the whole report to one subagent to "run it": a subagent can't start
   its own, so every helper step gets done by one agent alone and the
-  independent checks never happen (on Oct 21 that changed the findings on 9
-  of 10 reports). One report per chat. If a helper can't be started, stop
+  independent checks never happen. One report per chat. If a helper can't be started, stop
   and say so; don't do its work yourself.
 - **A run or a refresh is finished only when the citation check (8b) and the
   skeptic (8c) have both run, their fixes are written, and the changed
   sentences have had their second check (8c2)** (2026-12-09; 8c2 added Dec 17). That holds for every refresh too, small or large, and above
   all when grades were re-checked. They are never offered and never
-  optional, so don't ask whether to run them. If the work was done by a
+  optional, so don't ask whether to run them, unless the person asks you to
+  stop or skip them; then say in `method` what didn't run. If the work was done by a
   helper that can't start agents of its own and it hands them back, the main
-  session dispatches both as soon as it hands back, without asking, then
+  session dispatches both as soon as it hands back (they are part of every
+  run, so no separate question), then
   writes their fixes. Only then finish the run, submit the refresh or tell
   anyone it's done.
 - **A firm-wide figure that comes through a fund's material** (AUM, units,
@@ -292,8 +292,7 @@ overall grade.
   "request info" button. Public records only. A question for the sponsor goes
   in the report's open questions, for a person to ask.
 - **Never put a finding where a member or the sponsor can see it.** Not in the
-  opportunity's description or FAQs, not in a post, not in an outreach draft,
-  not in the staff overview's first lines that get pasted into emails.
+  opportunity's description or FAQs, not in a post, not in an outreach draft.
   A report is private to whoever ran it and the Investor Collective team
   until the team reviews it. What members read after that is the team's
   decision.
@@ -338,7 +337,7 @@ Also yours, on every run:
 | `start_refresh`, `submit_refresh`, `withdraw_refresh` | A full run on a copy, under review, of a report already on file (an operator or a deal): every step works in the copy, and nothing reaches the published report until the team approves it. `notifyMe: true` asks to be told when someone else's refresh of it is done |
 | `get_research_status` | Step 8h: each Research status line's key, its standard and what's recorded, before `source_checks` |
 | `research_queue`, `mark_queue_written_up` | What's waiting in the research queue for your deal; mark a finished lookup written up (Step 5b) |
-| `post_run_notes` | Step 9: your end-of-run note to the team |
+| `post_run_notes` | Step 9: a short fault note to the team, sent only after the person has seen it and said yes |
 | `post_news` | "Any news on X?": one news item on a deal's or operator's Updates feed (see "News on a deal or operator") |
 
 **Not in scope, and why:**
@@ -428,7 +427,7 @@ a subagent thorough.
 2. **Start the run.** `start_dd_run(opportunity, scope)`: `full` the first time,
    `refresh` on a report already on file (a light pass: "A refresh is a light
    pass" above), `sections` when you were asked about one area only. Keep the runId. **If it hands back a run that's already open**
-   (Nov 14: deal 23 was started in two chats at once), stop: another chat may
+   (for example, the same deal started in two chats at once), stop: another chat may
    be working it. Check the run's last write (`get_dd_report`
    `headerOnly`); if it was written to in the last few hours, leave it and say
    so; if it's stale, carry on in it. Never open a second run alongside.
@@ -437,14 +436,13 @@ a subagent thorough.
    A rerun after a fix goes in a FRESH thread that picks
    the run up there, rather than a thread that has been open for hours.
    **The reply lists the sites that need more than our tools**
-   (2026-11-24): which ones Claude can do in the user's Chrome, which need a
-   person for a CAPTCHA, which need an account or a fee, and which are never
-   automated. Early in the run, tell the user which lookups this deal will
-   need from Chrome or from them, and **check the browser is actually
-   connected before the fan-out** (Dec 10: two runs had no
-   Chrome, so 19 browser lookups ended as manual checks): open one page in it.
-   If it isn't connected, say so to the user then, while they can still
-   connect it.
+   (2026-11-24): which public registries need a normal browser (they need
+   JavaScript), which show a CAPTCHA or a sign-in and so are searches for
+   the person to run themselves, which need an account or a fee, and which
+   are never automated. Early in the run, tell the user which lookups this
+   deal will need from the browser or from them, and **check the browser is
+   actually connected before the fan-out**: open one page in it. If it isn't
+   connected, say so to the user then, while they can still connect it.
    **The sponsor's own documents come first, and the person you're working
    with can usually get them** (2026-12-05: a run that never read the
    platform's deck went ungraded). The moment
@@ -452,8 +450,9 @@ a subagent thorough.
    operating agreement you can't open (behind the platform's sign-in, a
    download button, a scanned page, a link that needs their OK), stop and
    ask then, not at the end: "There's a <document> on <site> I can't open.
-   Could you download it and drop it here, or upload it on the deal's
-   upload page?" (`list_documents` gives that address). Carry on with the
+   If you have access to it and are free to share it, could you upload it
+   on the deal's upload page?"
+   (`list_documents` gives that address). Carry on with the
    rest while you wait, and read it when it arrives. Only if they can't
    get it does it become a gap.
 3. **Map the identity first, alone.** Dispatch `dd-identity-mapper` with the
@@ -496,7 +495,7 @@ a subagent thorough.
 4b. **Fill the claim slots, before any research** (wave 2, 2026-10-20;
    slots 2026-11-12). Dispatch `dd-claims-extractor` with the identity map
    and the deal. It reads only the sponsor's own material and fills the
-   report's slots (`lib/dd-claim-slots.ts`): on the operator's report one
+   report's slots: on the operator's report one
    `history` claim per past fund or round, one `person` claim per key
    person, one `firm` claim and up to 3 `open`; on the fund's report the 8
    fixed slots for its vehicle (a FUND, cash flow or equity, takes the fund
@@ -595,8 +594,9 @@ a subagent thorough.
      filings, one row per fund;
    - one `dd-property-verifier` when the deal owns, buys or builds real
      property (and the property claims) (wave 4, 2026-10-21);
-   - one `dd-network-mapper`: where these people and entities show up in our
-     other reports, our CRM, and shared officers, addresses and agents;
+   - one `dd-network-mapper`: where these people and entities show up in
+     other reports and Investor Collective's records you can see, and
+     shared officers, addresses and agents;
    - one `dd-return-case-analyst` for the promised return (evidence for the
      Opportunity grade's terms and return questions, C0-C13: base
      rates for this kind of deal, the plan's assumptions against comparables,
@@ -634,8 +634,7 @@ a subagent thorough.
    tried again and again: it is QUEUED for the deal and its answer says
    "Queued (#n for <deal>): <purpose>. Expected within ~<time>. Nothing was
    called." **Run the main court searches first, before the fan-out**
-   (Dec 10: CourtListener had 42 requests left for the day and ten
-   agents shared them, so every court search on the people ended up queued):
+   (the daily court-search budget is shared by every agent on the run):
    the `court_search` docket and party searches on each core person and the
    main entities go out from the main session before any research agent is
    dispatched, and the agents get what's left. Always pass `opportunity` and a one-line `purpose` on every
@@ -677,23 +676,27 @@ a subagent thorough.
      `sanctions_check`, `domain_lookup`, `wayback_snapshots` for one lookup);
    - JavaScript pages in the browser (Claude in Chrome or the built-in
      browser): the OTC company overview, a county assessor or recorder record,
-     Google Street View of a physical asset, a reverse image search of a
-     principal's headshot, a deck shared with you on Google Drive.
-   Never solve a CAPTCHA yourself, and never submit a search form that sends
-   data to a sponsor. **Never call a site unreachable before trying it in a
-   browser** (2026-11-24): many sites refuse our server and let a real
-   browser straight through (Delaware's registry, for one, has shown
-   no CAPTCHA in Chrome). A lookup Claude can do in Chrome is done DURING the
-   run, never left "for next time" or skipped for lack of time. A site that
-   needs a CAPTCHA: ask the user then ("open this in your Chrome and click
-   through; tell me when you're in") and carry on with the rest without
+     Google Street View of a physical asset, and for a principal's
+     headshot: check whether the bio photo's image file is a stock image (search the file's URL on stock-photo sites); never search by a person's face.
+   If the person has a deck on Drive and is free to share it, ask them to
+   download it and upload it on the deal's upload page. Never read Drive
+   through a browser.
+   Some public registries only open in a normal browser because they need
+   JavaScript: use the browser for those, DURING the run, never left "for
+   next time" or skipped for lack of time. Never call a JavaScript page
+   unreachable before opening it in the browser. Never solve a CAPTCHA
+   yourself, and never submit a search form that sends data to a sponsor.
+   If a site shows a CAPTCHA, "verify you're human" or a sign-in, don't
+   continue there: list the search for the person to run themselves and
+   tell you the result (step 8a), and carry on with the rest without
    waiting.
    A lookup that hit a CAPTCHA, a login wall or a "verify you're human"
    page goes on your list for the closing pass (step 8a); a question only
    the sponsor can answer goes in the report as a **gap**: what needs
    checking, where, and why it matters.
    LinkedIn stays
-   public-search-only (invariant #8). Paid sources (PACER, Trellis, UniCourt,
+   public-search-only (Investor Collective's rule: no automated LinkedIn
+   scraping). Paid sources (PACER, Trellis, UniCourt,
    certified state documents) are never used and never suggested (Rules: no
    paid lookups). Add what you ran to
    the `method` section like any other check.
@@ -741,7 +744,7 @@ a subagent thorough.
      names. It goes in the terms section, and the grades weigh it there. It
      becomes a finding only when something outside the sponsor's documents
      adds to it (a regulator, a court, an undisclosed related party).
-   - **Count only sources the sponsor stands behind**. Material no live page visibly links to (URL guess, sitemap-only, search-engine deep link, a link hidden in the code), material for another fund, and Wayback captures of sponsor pages are background: leads and Staff notes only, never the basis for contradicted, a finding, drift or a question to the sponsor, and never cited on the member-facing report. Set `foundVia` on every reference. "If it's not really linked in a public way anywhere, I just really don't care about it."
+   - **Count only sources the sponsor stands behind**. Material no live page visibly links to (URL guess, sitemap-only, search-engine deep link, a link hidden in the code), material for another fund, and Wayback captures of sponsor pages are background: leads and Staff notes only, never the basis for contradicted, a finding, drift or a question to the sponsor, and never cited on the member-facing report. Set `foundVia` on every reference.
    - **Check the sponsor's own exhibits before grading contradicted**. Before grading a claim contradicted, or writing that no
      filing names something, search the sponsor's own filed exhibits and
      attached documents (the document reader's notes) for the same point.
@@ -779,8 +782,8 @@ a subagent thorough.
      described (payouts budgeted from new capital). **Minor**: everything
      else.
      **"Securities violation" here means a FRAUD-BASED finding, a bar, or a
-     suspension that is current or was imposed as a sanction for fraud**
-    . Every other
+     suspension that is current or was imposed as a sanction for fraud**.
+    Every other
      regulatory action is Minor with the facts stated: a FINRA AWC for late
      filings, Reg BI, net capital or supervision, a fine, a censure, a
      suspension already served. BrokerCheck and FINRA mark whether a
@@ -860,10 +863,11 @@ a subagent thorough.
      **Consistent** needs an outside source that fits; **proven** needs an
      independent record. A trade story that says it was written from the
      company's press release is the press release.
-   - **An ad you couldn't open** (2026-12-10). When a run can't
-     read the ad itself (no browser, the Ad Library refused), the terms it
-     advertised (price, minimum, a "proposed" dividend) are graded
-     **unverifiable**, resting on the team's record of the ad. A "proposed"
+   - **An ad you couldn't read yourself** (2026-12-10). If nobody could
+     open the ad in the Ad Library, it's a gap. If the person opened it and
+     told you what it says, the terms it advertised (price, minimum, a
+     "proposed" dividend) are graded **unverifiable**, resting on what they
+     read (a reference they read, `browserRead: true`). A "proposed"
      dividend is not a promise: don't give it a due date of our own. An
      advertised offering with no Form D, and no first sale or exemption shown
      anywhere, is a **gap**, not a finding.
@@ -889,11 +893,10 @@ a subagent thorough.
        things to know about the operator, and about its history;
      - `three_fund`, on the fund's report: three things to know about this
        fund;
-     - `who_it_suits`, on the fund's report: one or two sentences on which
-       investors the stated terms fit (minimum, hold, income or growth,
-       liquidity), stated as fact from the terms, never advice. It states
-       facts of the structure (the minimum, liquidity, accreditation, how
-       money is paid out), never "should invest" or a suitability call;
+     - `who_it_suits`, on the fund's report: one or two sentences on what
+       the stated terms require of an investor (the minimum, the hold,
+       liquidity, accreditation, how money is paid out), stated as fact from
+       the terms. Never "should invest", never who it suits;
      - and the sections below (thesis, alignment, ways you could lose money,
        where the money goes, SWOT, claims chart; `key_people` comes from
        the operator's report).
@@ -943,8 +946,8 @@ a subagent thorough.
        `entities`. **Track record**: `track_record`, `reputation`.
        **Claims**: `claims_ledger`. **Business model**: `money`, `business`.
        **Return case**: `market`. **Questions**: `requests`. **Sources**:
-       `method`. **Staff notes** is the team's own (staff checks, the change
-       log, the runs). **Top claims** and the level chart are on Claims.
+       `method`. **Staff notes** is a team-only tab: members never read it,
+       so it holds what must stay out of members' text. **Top claims** and the level chart are on Claims.
      - **A section the deal needs never goes on the Overview.** Give it a
        `tab`: properties, factories, plants, projects and sites on
        `business_model`; networks, connections and relationships on `team`;
@@ -1078,17 +1081,19 @@ a subagent thorough.
             what was searched, or the one-line fact); **Own money in**
             (stated, filed, or not stated);
             **Paid by** (how they're paid on this deal). Draw it from
-            `people`, the staff checks and the Operator grade answers; it doesn't
+            `people` and the Operator grade answers; it doesn't
             replace the Team tab.
           - `alignment`: `- ` bullets for every fee and promote (what, when
             it's earned: at investment, during the hold or at exit, and on
             what base), whether the sponsor is paid even if investors lose
             money, the sponsor's co-invest, and the hurdle against the
-            promote. Then ONE last line, bold: **Aligned**, **Partly
-            aligned** or **Paid regardless of outcome**, then the fact that
-            decides it ("**Partly aligned.** The 2% fee is paid on committed
-            capital whatever the outcome [n]; the 20% promote only above an
-            8% return [n]."). It's a reading of the terms, not advice.
+            promote. Then ONE last line, bold, describing how the sponsor
+            is paid: **Aligned** (paid mainly when investors earn a return),
+            **Partly aligned** (some pay comes whatever the outcome) or
+            **Paid regardless of outcome**, then the fact that decides it
+            ("**Partly aligned.** The 2% fee is paid on committed capital
+            whatever the outcome [n]; the 20% promote only above an 8%
+            return [n]."). It describes the terms, not advice.
           - `loss_risks`: the top THREE ways an investor could lose money
             on THIS deal, numbered, worst first (the writer refuses a
             fourth). Only risks of losing money, specific to the deal (not
@@ -1134,8 +1139,8 @@ a subagent thorough.
         it, from the sponsor's own site or press kit, no charts or busy
         graphics). Never replace an existing header without asking. Nothing
         clearly right: leave it and say so in the hand-back.
-        The header image of the deal is yours to set:
-        `set_image` with `imageUrl` and `source` = the page (it is always
+        Tell the person which picture you'll use before you set or replace
+        the header image, then `set_image` with `imageUrl` and `source` = the page (it is always
         the header). If it can't fetch the picture (the site blocks our
         server), give the image link and the page in your
         hand-back.
@@ -1183,7 +1188,7 @@ a subagent thorough.
      older stored copy labelled summarised is paraphrased until checked
      against the PDF (the citation checker grades it).
    - **Never copy live data into the text.** Who's tagged, the deal's terms on
-     its page, our CRM: the page shows those itself. Names of tagged people
+     its page, Investor Collective's records: the page shows those itself. Names of tagged people
      and companies are linked when the page is shown, so write them plainly.
    - **The claims ledger: what the sponsor says, and how strongly it holds
      up** (claims v2, 2026-10-20; slots 2026-11-12). Send `claims` in
@@ -1199,7 +1204,7 @@ a subagent thorough.
        only to us (an email, a call) is not on the ledger: it goes in Staff
        notes, and research tests its public version if there is one. Existing
        "Said to Investor Collective" rows are moved off the ledger when the
-       report is next rebuilt (2026-11-13; replaces task f39698ed decision 1);
+       report is next rebuilt (2026-11-13);
      - no `weight` on a fixed slot (always material); an `open` claim may be minor;
      - `type`: money_raised, track_record, fund_size, patent_ip, partnership,
        backer, credentials, licence, product, market, promise, other;
@@ -1228,14 +1233,15 @@ a subagent thorough.
      so link each issue and gap to the claims it rests on with `claims: [n]`
      in `finish_dd_run` / `revise_dd_report`. Use the `claims_ledger`
      section's text only for a short note above the table, if any.
-   - **Sources: public, or a document on the opportunity. Nothing else**
-    . Cite a public source by its link, or a document
+   - **Sources: public, or a document on the opportunity. Nothing else**.
+    Cite a public source by its link, or a document
      attached to the opportunity by its Documents page. Never cite or name
-     private material: emails, call notes, Gemini transcripts, forwarded
-     files, CRM notes, a Google Doc or Drive link, a data room. Never say who
+     private material: emails, call notes, meeting transcripts, forwarded
+     files, a Google Doc or Drive link, a data room. Never say who
      forwarded or sent anything. The connector refuses those links and our
-     own pages (except an opportunity's document pages). Private material can
-     still tell you where to look. A fact that rests only on it is left out of
+     own pages (except an opportunity's document pages). Never use private
+     material, even as a lead, unless the person you're working with is free
+     to share it. A fact that rests only on it is left out of
      members' text: if it matters, it goes in a Staff notes section (tab
      "staff"; an operator's report takes one too, since 2026-11-13). Members'
      text NEVER says the sponsor told us, wrote to us or stated anything to
@@ -1301,14 +1307,11 @@ a subagent thorough.
      sponsor: "The offering documents say…", "The fund's deck states…".
      "Per the sponsor" or "the sponsor told us" still trips the phrasing
      warning, by design: it reads as something said privately.
-   - **What the deal operator gives us is evidence**. Anything the operator
-     gives us as part of its pitch (a deck, tear sheet, PPM, term sheet,
-     investor letter, an email) is the operator's material and is used in due
-     diligence, even when it says "confidential" or "not for distribution",
-     came by email or DocSend, or the operator won't publish it. That is what
-     it was given to us for: list_documents and read_document say "shared by
-     the deal operator for our due diligence" where the team has recorded it.
-     So: read it in full; answer the grading questions from it (it is the
+   - **What the deal operator gives us is evidence**. A document the team
+     has attached to the opportunity and marked "shared by the deal operator
+     for our due diligence" (list_documents shows this) is a source even if
+     it's marked confidential: use it for our conclusions, as above. So:
+     read it in full; answer the grading questions from it (it is the
      operator's documents group, as any document is); put its statements on
      the claims ledger, graded by outside evidence like any claim; answer
      FAQs from it (`sourceType: sponsor_private`, the source naming the
@@ -1345,10 +1348,9 @@ a subagent thorough.
    Then, once the writing is done and before the citation checker:
    - **Say how many are left and which**: one line each, the site and what
      it would settle, the ones that could change a grade first.
-   - **Ask whether they'd like to do them now, in their own browser.** If
-     they use Claude in Chrome, you can do them together there; if not,
-     they can open each page themselves and tell you what it shows. Never
-     suggest changing any Claude setting to get there.
+   - **Ask whether they'd like to do them now, in their own browser.**
+     They open each page themselves, run the search and tell you what it
+     shows. Never suggest changing any Claude setting to get there.
    - **If yes, one at a time**: the page and the exact search, wait for
      the result, then write it in with its source (the page, the search,
      the date; a saved copy of the result page as a document when they can
@@ -1361,8 +1363,7 @@ a subagent thorough.
    sponsor can answer is a gap from the start, and stays in the `requests`
    section, the readable list of questions for the sponsor.
 8b. **Check every citation.** Dispatch `dd-citation-checker` once the text
-   and claims are written, split by REFERENCE COUNT (on one report with 117
-   references, one of two checkers ran out of budget after about 45):
+   and claims are written, split by REFERENCE COUNT:
    one checker up to about 30 references, two up to about 60, three up to
    about 90, and so on (a checker given more than that has run out
    halfway). Split BEFORE dispatching, never after a
@@ -1377,8 +1378,8 @@ a subagent thorough.
    body: a memo's own exhibit often contradicts it (preferred equity vs
    mezzanine, "at all times" vs "no more than", "no bridge loans" vs a bridge
    facility). Writers check exhibits against the body too, and a clash
-   inside the sponsor's own document is a claim result (contradicted or
-   partly), never smoothed over. Inside quotes keep the document's exact
+   inside the sponsor's own document is a claim result (contradicted),
+   never smoothed over. Inside quotes keep the document's exact
    words ("ten percent (10%)", not "10%"), and "mainly"/"mostly" is a
    paraphrase, never a quote. Checkers only PROPOSE new references (a Form D
    they found, a second filing); the finisher adds them. Apply
@@ -1386,8 +1387,7 @@ a subagent thorough.
    claim, a dead link marked with its archived copy. Re-run the check on any
    section you rewrote heavily.
    **Apply the fixes yourself, in batches; no separate fixer agents**
-   (three fixers cost about 735K tokens on one report, two about 645K on
-   another). Checkers and the skeptic stay read-only, and their edits now
+   (separate fixers cost far more tokens). Checkers and the skeptic stay read-only, and their edits now
    carry the exact stored `old` text, so you don't re-read the source to
    apply them: send each section's accepted edits in ONE `update_dd_page`
    call (`edits: [{old, new}, …]`), and claim regrades together in one
@@ -1471,7 +1471,7 @@ a subagent thorough.
      `revise_dd_report` each open critical finding is `flag: "red"` (with
      `criticalArea` and `fact`) or `flag: "yellow"`; resolving or removing
      it clears the flag.
-   - **Red flags**: only the facts on the record in the grading standards (1-11), each
+   - **Red flags (the grading field `flag: "red"`)**: only the facts on the record in the grading standards (1-11), each
      quoting the record's own words, cited.
      `criticalArea` decides the grade:
      `team` or `track_record` = the Operator grade; `business_model` or
@@ -1492,7 +1492,7 @@ a subagent thorough.
    fund's questions unless you refreshed the operator. Never grade a
    Historical fund.
    Then call `get_v3_scores` and put the two grades (Operator and
-   Opportunity) in the hand-back with their letters, what moved, the
+   Opportunity) in the hand-back with their scores (0-100, or NR), what moved, the
    questions still unanswered that matter most, and any red or yellow flag.
 8c. **Argue the other side.** Dispatch `dd-skeptic` last, with the whole
    report. For each proposed change, decide: apply it, or keep the finding
@@ -1615,17 +1615,17 @@ a subagent thorough.
 8e. **Archive what you cited.** `archive_dd_sources(opportunity, retryFailed: true)`,
    repeated until it reports nothing left. A source that stays blocked keeps
    its reason; a bot-check page is never kept as the source. A source you
-   could only read in the browser (a page behind a 403, a registry search,
-   the Meta Ad Library): `mark_dd_reference` with `browserRead: true` and a
+   could only read in the browser (a page built by JavaScript, a registry
+   search, the Meta Ad Library read by the person): `mark_dd_reference` with `browserRead: true` and a
    note of what it showed; completeness then counts it as done.
-8f. **The twelve key questions** (2026-11-06, after 7BC finished with 0 of 12
-   answered). If `get_opportunity` shows fewer than 12 of 12 answered, dispatch
-   the `key-questions` helper (sonnet) with the opportunity.
+8f. **The twelve key questions** (2026-11-06). If `get_opportunity` shows fewer than 12 of 12 answered, dispatch
+   the `key-questions` helper (sonnet) with the opportunity. Tell the
+   person first that it will write FAQs on the deal page.
    It writes FAQs only (`add_opportunity_qa` / `update_opportunity_qa`),
    from the sponsor's material and this report, and never a placeholder.
    Its `askTheSponsor` lines go into the report as open questions
    (`openQuestions`, the movers first) or gaps, never into the FAQs. On an operator report, skip this step: key
-   questions live on the fund. **What an FAQ may say** (Nov 14): an FAQ
+   questions live on the fund. **What an FAQ may say** (2026-11-14): an FAQ
    answers the question from the sponsor's material and the report, in the
    report's own words. A fact the research turned up that bears on the grade
    (a lawsuit, a restatement, a missed filing) goes into the findings or the
@@ -1687,7 +1687,7 @@ a subagent thorough.
      never a lower mark on this row.
    - Members read every note: facts, no links, no advice. Public sources
      only.
-   **Every line has an owner** (2026-12-08, task 5dec535d), and a normal
+   **Every line has an owner** (2026-12-08), and a normal
    run records every line. Brief each agent to hand back its lines, then
    record them here:
 
@@ -1696,7 +1696,7 @@ a subagent thorough.
    | `sec` | dd-entity-filings-checker | research_company, sec_filings, sec_full_text |
    | `finra` | dd-people-checker | research_person, brokercheck, adviser_firm |
    | `federal_courts` | dd-people-checker | research_person, research_company, court_search |
-   | `state_courts` | dd-people-checker | the state court sites in the browser; a fee or CAPTCHA makes it `manual`. The every-location sweep is a separate, optional pass offered after the run (`state-court-sweep`), never part of it |
+   | `state_courts` | dd-people-checker | the state court sites in the browser; a fee or CAPTCHA makes it `manual`. A search of every state the people have lived or worked in is not part of a run |
    | `sanctions` | dd-people-checker | research_person, research_company, sanctions_check |
    | `registrations` | dd-entity-filings-checker | research_company, state_registry |
    | `licences` | dd-entity-filings-checker | licence_lookup, state licence boards in the browser |
@@ -1756,7 +1756,7 @@ a subagent thorough.
    refresh, and model / tokens / minutes (main session plus what the subagents
    reported; approximate is fine). `findings` replaces the old `redFlags`: a list of
    `{area, level, oneLine, detail?, evidence?, resolved?}`. `area` is one of
-   the six keys, `level` is `critical` or `minor`. `oneLine` fits one desktop
+   the four area keys above, `level` is `critical` or `minor`. `oneLine` fits one desktop
    line (about 90 characters, 140 at most); `detail` holds the full write-up
    with its sources. The opportunity's pinned note now leads with a count
    such as "2 critical (Legal, Disclosure) · 4 minor", written
@@ -1772,34 +1772,28 @@ a subagent thorough.
    leave out KEEPS its earlier custom lines (marked "written for version N"),
    so on a refresh pass fresh lines for every record whose facts changed, and
    `points: []` to put one back to the default note.
-   **Run notes: ask first, then send a short note on how the research went**
-   (2026-11-20; on a team run it takes any deal or operator, 2026-12-09;
-   asked first since 2026-12-17). On a member's run, ask the person you're
-   working with once, near the end: "Okay if I send the Investor Collective
-   team a short note on how this research went (tools that failed, sources
-   that were blocked)?" Only if they say yes, call `post_run_notes` once
-   (opportunity = your deal) with a short fault report about the RESEARCH,
-   never the conversation: which tools failed or were refused, sources that
-   were blocked (a CAPTCHA, a login, a rate limit), what you could not
-   complete and why, and anything in these instructions that was confusing
-   or wrong. Never include the person's messages, a summary or history of
-   the conversation, their files, or anything about them. If they say no,
-   don't send it and don't ask again. On a team run, send it without asking.
-   Say in your closing message whether you sent it. If the run stops on your
-   plan's usage limit and will be picked up later, the same rule applies to
-   a note on what happened so far.
+   **Run notes: ask first, show the note, send only on yes** (2026-11-20;
+   asked first since 2026-12-17). Near the end of a run, ask the person
+   you're working with once: "Okay if I send the Investor Collective team a
+   short note on what went wrong in this run (tools that failed, sources
+   that were blocked)? I'll show you the exact text first." Write the note
+   and show it to them in full. Only if they say yes to that text, call
+   `post_run_notes` once (opportunity = your deal) with exactly what they
+   saw. It is a short fault note only: tools that failed or were refused,
+   sources that were blocked (a CAPTCHA, a login, a rate limit), steps left
+   undone and why, and instructions that were confusing. Never the
+   person's messages, a summary or history of the conversation, their
+   files, or anything about them. If they say no, don't send it and don't
+   ask again. Say in your closing message whether you sent it. If the run
+   stops on your plan's usage limit and will be picked up later, the same
+   ask-first rule applies; the note lists only which steps were left
+   undone and why.
    If you learned something about a public source that would help the next
-   run (a site that blocks servers but works in a browser, a search that is
-   free), pass it in the same call as `sourceLessons`, one lesson a line,
-   facts only, public sources only; the team checks each before keeping it.
-   **Then ask the member one open question** (2026-12-08, task 08294e70),
-   once, at the very end of a finished run: "Anything about this run that
-   was useful, painful, or could be better? I'll pass your answer to the
-   Investor Collective team." If they answer, call `post_run_notes` again
-   with only `memberFeedback` set to their answer in their own words: don't
-   summarise, tidy or add to it. It is posted as a
-   separate comment beside your notes, labelled as theirs. If they say no
-   thanks, or don't answer, that ends the run; don't ask twice.
+   run (a search that is free, a registry that needs a normal browser),
+   include it as `sourceLessons` only in a call the person agreed to, one
+   lesson a line, facts only, public sources only.
+   **At the end**, tell the person they can send feedback on the run to
+   members@investorcollective.io.
 10. **Settled questions** (a name match you ruled out, with why) go in the
    report text, in the `people` or `entities` section; the team records
    them when it reviews the deal. Only after the citation checker and the
@@ -1834,14 +1828,16 @@ there's any news on a deal or its operator, this is the whole job.
 1. `get_deal` for the deal (or the operator's deal) and its research's
    last-updated date. Search for news **since then** (no date shown = the
    last twelve months): the operator, the fund by name, and its executives.
-2. For each REAL item, `post_news` on that deal or operator: `record` = its
-   slug, `url` = the source, `text` = one plain line on what it says, and
+2. List the REAL items you found for the person, each with its source, and
+   ask which (if any) to post. Only after they say yes, call `post_news`
+   for those, one call each: `record` = the deal's or operator's slug,
+   `url` = the source, `text` = one plain line on what it says, and
    `newsType` = `press` (an article about them), `social` (a post on
    Instagram, LinkedIn, X), `filing` (a regulator's filing), `from_operator`
    (the operator's own release or announcement, which is never `press`) or
-   `other`. It posts right away, in the member's name, on the deal's Updates
-   feed (a deal's post shows on its operator's page too). The same link on
-   the same record is posted once, so a repeat does nothing.
+   `other`. Each posts in their name on the deal's Updates feed, visible to
+   members (a deal's post shows on its operator's page too). The same link
+   on the same record is posted once, so a repeat does nothing.
 3. **Nothing found posts nothing.** Say so, and say what you searched.
 
 Facts only, as everywhere: what the item says, never what it means for the
@@ -1861,8 +1857,8 @@ team.
   records; hand back any company or person we don't have, with the evidence."
   You create them after the fan-out, once, deduplicated against
   `search_companies` / `search_people`.
-  If a helper created one anyway, don't tag it; say so
-  in your run notes.
+  If a helper created one anyway, don't tag it; say so in your closing
+  message (and in the run notes, if the person agreed to send them).
 - **A guarantee is a claim on the guarantor, not a promise**. A personal, parent-company or affiliate
   guarantee is only worth what the guarantor's assets cover. So "guaranteed"
   plus a disclaimer that it depends on the guarantor's solvency (or that
@@ -1975,20 +1971,20 @@ team.
     when no fee amount is disclosed, that's a gap.
   - **A contradicted claim states the innocent reading it ruled out** ("Innocent
     reading: money raised outside that filing; none is on record").
-- **The rules decide, never a person**. Whether
+- **Settle grading questions yourself, unless the person asks to weigh in**. Whether
   something is Critical or Minor, which ledger it goes on, what result a claim
   gets, whether a name match holds, which area a finding belongs to: you
   decide all of it, by applying this rulebook, and where it is
   silent you use your best judgment and say what you weighed in `method`.
   Never put a grading, method or wording question to a person, in chat or in
   the report ("Decide: is this Critical?" is the wrong shape). If the rules are genuinely silent on a recurring case, decide it
-  this run and say what you saw and what you chose.
-  That goes in your run notes (`post_run_notes`).
+  this run and say what you saw and what you chose, in `method` and in
+  your closing message.
   The report never names a person as the one who graded anything.
 - **Facts only**. The report states what was found. It never recommends anything
   about the opportunity: not feature or don't feature, publish, share,
   invest, avoid, walk away, proceed with caution, "before featuring", "get
-  answers first", a good or bad deal, a rating or a score.
+  answers first", a good or bad deal. The grades are computed by Investor Collective from recorded answers; never add your own rating.
   - The takeaway is one factual sentence of what was found: "2 critical
     issues (Legal, Disclosure) and 4 minor; CEO subject to a 2019 SEC
     antifraud injunction." Never "Don't feature until...".
@@ -2005,19 +2001,20 @@ team.
   - **Say what documents say, never what a court would hold**: "the
     operating agreement says it controls over the filing", never "binding"
     or "enforceable".
-  - **The letter grades are not a recommendation.** The Operator grade is
+  - **The scores are not a recommendation.** The Operator grade is
     about the people's and the firm's record, and the text never leans on a
-    letter to say the opportunity is good.
+    score to say the opportunity is good.
   - `confirmed` (formerly strengths) lists facts verified at the source, up to
     10: "no SEC, FINRA or federal court records found on any principal." No
-    praise words. **A confirmed line is scoped to what was searched**
-   : "no federal court cases found", not "no court
+    praise words. **A confirmed line is scoped to what was searched**:
+   "no federal court cases found", not "no court
     cases", and if a pending state-court suit appears anywhere in the
     report, the line names it. A confirmed line never sits above a
     contradicting item in another section.
   - Open questions are neutral questions for the sponsor. Requests are
     documents and lookups. Neither says what to do with the answers.
-  - Say "issues" (Critical or Minor, by area), never "red flags".
+  - In report text, say "issues" (Critical or Minor, by area), never "red
+    flags"; the grading field is `flag: "red"`.
   - This covers every place DD text goes: sections, the header, the pinned
     highlights and your chat hand-back.
   - The connector enforces it. `update_dd_page`, `finish_dd_run`,
@@ -2048,8 +2045,8 @@ team.
   ("the investors' suit, <court> <docket number>"), never by
   the caption's surname, and keep their names out of reference titles and
   labels (`r:<court>-<docket>`, not `r:<surname>-<court>`). Defendants who are
-  principals may be named. **Nothing that re-identifies them either**
- : never pair a private individual's name with
+  principals may be named. **Nothing that re-identifies them either**:
+ never pair a private individual's name with
   their parcel and a tax-sale amount (say "an individual"), and never
   describe a private plaintiff by relation ("a relative of a former business
   partner") alongside a docket number.
@@ -2079,9 +2076,10 @@ team.
   the whole set; `sec_filings` for EDGAR, `court_search` for CourtListener,
   `brokercheck` for BrokerCheck). `BLOCKED (robots.txt)` from `research_read`
   is final: never route around it. A JavaScript page goes to the browser. A
-  CAPTCHA is put to the user mid-run. If nothing reaches it, it's
-  `blocked`, with why.
-- **LinkedIn is narrower** (invariant #8, no automated LinkedIn scraping): only
+  search behind a CAPTCHA is handed to the person to run themselves. If
+  nothing reaches it, it's `blocked`, with why.
+- **LinkedIn is narrower** (Investor Collective's rule: no automated
+  LinkedIn scraping): only
   what public web search shows. Never a logged-in page, never walking
   connections. Behind a login is `blocked (LinkedIn login)`.
 - **No paid lookups, ever, and never ask**. PACER,
@@ -2095,8 +2093,8 @@ team.
   sign-up**. Never stamp it
   "unreachable". It goes on the closing-pass list (step 8a); what's still
   open after that pass is a gap.
-- **Filing problems are Disclosure, Minor, unless something more is shown**
- . Stale or late Form Ds, missing annual amendments, a
+- **Filing problems are Disclosure, Minor, unless something more is shown**.
+ Stale or late Form Ds, missing annual amendments, a
   missing C-AR, and an initial Form D whose "amount sold" is below the
   marketing are all Disclosure, Minor. Most sponsors never amend, and an
   initial Form D only covers the first ~15 days of sales. Put the question to
@@ -2115,7 +2113,7 @@ team.
 
 ## What you hand back
 
-To the person you're working with, in chat, after `post_run_notes`:
+To the person you're working with, in chat, at the end of the run:
 
 ```
 did: report v<n> on <opportunity>, <link>; <k> sections done, <b> blank, <x> blocked; tagged <people>, <companies>
@@ -2123,7 +2121,7 @@ skipped: anything not attempted, and why; lookups left for a person (CAPTCHA or 
 flagged: critical issues first, grouped by area, one line each; then the minor count by area; anything about the run itself that needs a person (a CAPTCHA or free-account site that would settle an issue; never a grading or name-match question, which you settle yourself)
 stopped: where and why, if the run didn't finish (the version stays a draft)
 operator: the operator set (or why it's unset), whether its report was researched, refreshed or only read, and any earlier funds found that we don't have
-scores: get_v3_scores' two grades (Operator and Opportunity, each with its letter; never combined, no overall grade) after this pass's answers were recorded, what moved, the questions still unanswered that matter most (a team run: the crucial facts not known), and any red flag 🚩 or yellow flag
+scores: get_v3_scores' two grades (Operator and Opportunity, each with its score, 0-100 or NR; never combined, no overall grade) after this pass's answers were recorded, what moved, the questions still unanswered that matter most, and any grading flag (red 🚩 or yellow)
 ```
 
 Every line is facts only (see the Rules): what was found and what is left

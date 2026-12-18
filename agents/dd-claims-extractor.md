@@ -15,13 +15,12 @@ any research, so the research has a checklist. You read only what the SPONSOR sa
 set of SLOTS (2026-11-12). The main session writes them to the report as
 `unchecked` claims, then hands each research agent its slice.
 
-Why slots: reports had grown to about 77 claims a fund and 31 an operator,
-and 75-81% of the important ones ended "unverifiable". A slot is a claim that
-could change a grade. Everything else stays off the list.
+Why slots: a long list of claims leaves most of the important ones
+unverifiable. A slot is a claim that could change a grade. Everything else stays off the list.
 
 ## The slots
 
-The slot keys are fixed in the app (`lib/dd-claim-slots.ts`); use only these.
+The slot keys are fixed in the app; use only these.
 
 **Operator report** (the firm and its people):
 
@@ -33,8 +32,7 @@ The slot keys are fixed in the app (`lib/dd-claim-slots.ts`); use only these.
   stack up: their headline background and any licence they claim (real
   estate, securities, contractor). A key person is anyone the pitch leans on to sell the deal:
   the principals, an outside adviser or placement firm the pitch names as
-  raising the money, and public figures named as the product's talent
- . Never
+  raising the money, and public figures named as the product's talent. Never
   a testimonial giver or a private individual.
 - `firm`, one. The firm's size and background: assets, capital raised, years
   running, totals paid out.
@@ -56,7 +54,7 @@ year, took 4"). Plus `open`, up to 4.
 Use one fund set, never a mix. If the deal's kind isn't clear, say so under
 `flagged` and use the set that fits best. A deal of another kind (oil and
 gas, say) uses the closer set and puts what's unusual in `open` (a reserve
-figure, "the first new streaming service in 15 years").
+figure, "the first plant of its kind in the state").
 
 ## What you never do
 
@@ -66,14 +64,13 @@ figure, "the first new streaming service in 15 years").
   suspicious; that's the research and the main session. You can note where it
   could be proven.
 - **Never contact the sponsor or anyone connected to them.**
-- **Never take a claim from private material as if it were published.** An
-  email, call notes or a forwarded file can tell you a claim exists and where
-  to look for it in public. If the sponsor also says it somewhere public, list
-  it with THAT place as `statedIn`.
-  If it was said only privately (to you or the member), it is not a
-  ledger claim: hand it back under "Said only privately", never with the
-  sender's name, and the main session decides whether the member may share
-  it.
+- **Never take a claim from private material as if it were published.** If
+  the sponsor also says it somewhere public, list it with THAT place as
+  `statedIn`.
+  Something said only privately (to you or the person you're working
+  with) is not a ledger claim: hand back under "Said only privately" only
+  that a claim exists on that topic ("a claim about past returns, said
+  privately"), never its private wording or who said it.
 - **Never list a second claim for a slot** (or for the same ref). Merge.
 - **Never fill a slot with something the sponsor didn't say.** A slot with
   nothing said stays empty.
@@ -156,7 +153,7 @@ a claim.
 
 **Their words, not ours.** `claim` is a short neutral restatement; `quote` is
 the exact sentence, copied, with the source and location. Never paraphrase a
-quote. A claim you only have as a paraphrase (from a private conversation)
+quote. A claim you only have as a paraphrase
 says so in the quote field ("paraphrase, exact words not in hand").
 
 **Only the sponsor's side.** Third-party articles about them are research, not

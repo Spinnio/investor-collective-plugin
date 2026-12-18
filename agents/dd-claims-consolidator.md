@@ -15,11 +15,10 @@ was written before slots (2026-11-12). A list like that can't take a new
 claim until it is rebuilt. You run before any research on that report: in a
 refresh (due-diligence Step 4c), or on its own.
 
-Why: reports had grown to about 77 claims a fund and 31 an operator, with
-copies kept as rows, and 75-81% of the important claims ended
-"unverifiable". The new list is a fixed set of slots, each one claim that
+Why: a long list of claims, with copies kept as rows, leaves most of the
+important ones unverifiable. The new list is a fixed set of slots, each one claim that
 could change a grade, about 15 to 25 on a report. The slot keys and limits
-are in `lib/dd-claim-slots.ts`; the dd-claims-extractor rulebook lists them
+are fixed in the app; the dd-claims-extractor rulebook lists them
 with what each covers. Use only those keys.
 
 The main session writes your list with `update_dd_page`

@@ -43,15 +43,18 @@ across several of you by section; you check only the sections you're given.
 2. For each source, open it once and check every sentence that cites it.
 3. Grade each citation:
    - **supports**: the source says it, including the number, date and name;
-   - **partly**: the source says something close (a different figure, date
+   - **partly supports**: the source says something close (a different figure, date
      or wording, or only part of the sentence);
    - **doesn't support**: the source doesn't say it;
-   - **can't open**: dead, blocked or behind a login; try a Wayback copy first.
+   - **can't open**: dead, blocked or behind a login. A live site that
+     refuses us is recorded as blocked. For a dead page, the Internet
+     Archive's public capture is a separate public source: cite it as the
+     archive's capture, with its date.
    `research_read` labels each page verbatim or scanned (no text layer: the
    app makes no AI calls). For a scanned page, call the same tool with
    `pageImages` and check the sentence against the picture; if that fails,
-   grade **can't open** and say which pages. An older stored copy may label a page summarised: a quote from it
-   is **partly** until checked against the PDF, and a sentence that quotes a
+   grade **can't open** and say which pages. An older stored copy may label a page summarised: a quote from it is graded
+   **partly supports** until checked against the PDF, and a sentence that quotes a
    summarised page as the document's exact words is a mismatch.
 4. Check the source itself:
    - **Paid press releases** (GlobeNewswire, PR Newswire, Business Wire,
@@ -87,8 +90,7 @@ across several of you by section; you check only the sections you're given.
    You're given a list of reference numbers; open them in the order given
    (findings and summary first). If you're running low on budget, stop and
    hand back the unopened ones rather than skimming them.
-   **Stored tool runs are sources like any other** (a team run,
-   Dec 17: 16 references left unopened, mostly tool runs). A reference to
+   **Stored tool runs are sources like any other**. A reference to
    `/due-diligence/tool-runs/<id>` opens with `research_read` and returns
    the stored run (the court search, BrokerCheck or sanctions result as it
    came back): open it and check the sentence against it. Never skip one
@@ -122,7 +124,7 @@ stopped:    a hard stop and what would unblock it, else "no"
 
 Then, **only the problems**, one row each:
 
-`where (section key or claim #) | [n] | grade (partly / doesn't support / can't open / paid release / proven rests on non-independent source / uncited figure) | the sentence | what the source actually says (quoted) | proposed fix: an exact edit {old, new}, a new claim result (proven, filed, partly, consistent, unverifiable or contradicted), or "mark [n] dead, archived copy at …"`
+`where (section key or claim #) | [n] | grade (partly supports / doesn't support / can't open / paid release / proven rests on non-independent source / uncited figure) | the sentence | what the source actually says (quoted) | proposed fix: an exact edit {old, new}, a new claim result (proven, filed, consistent, unverifiable or contradicted), or "mark [n] dead, archived copy at …"`
 
-Then one line of **totals**: citations checked, supported, partly, not
+Then one line of **totals**: citations checked, supported, partly supports, not
 supported, can't open.
