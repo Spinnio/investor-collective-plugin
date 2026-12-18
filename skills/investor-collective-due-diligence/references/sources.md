@@ -1,180 +1,125 @@
 # Due diligence source playbook
 
-**Where useful evidence has actually come from, by question, which places the research tools cover, and the websites not to rely on.** Read this at the start of every run (the main session and every research agent). Built 2026-10-21 from the citations in the first 16 reports (275 websites). A source here is a starting point, not a limit.
+**Where useful evidence has come from, by question, and the sites not to rely on.** Read at the start of every run (main session and every research agent). A starting point, not a limit.
 
-**The four research tools run the standard lookups for you** (2026-12-04): `research_person` (sanctions, BrokerCheck, SEC enforcement, SEC full text and federal dockets under every version of the name, plus licences and patents by role and state), `research_company` (state registers, SEC filings and offerings, enforcement, full text, federal dockets, sanctions, FINRA and Form ADV, USPTO, PCAOB, OTC Markets, CFPB, California licences, domain and website history), `research_offering` (every Form D, Reg CF and Reg A filing for the deal and its related entities, with amounts, Item 16 payments and filed-versus-expected facts) and `research_track_record` (the operator's past funds from the filings, one row per fund). Each answer gives a tool-run id per lookup to cite, nothing-found lines, unconfirmed same-name matches, what's queued, and what still needs a browser. The single-source tools below are for a follow-up on one lookup. Judgment stays with you: is it the same person, does it matter.
+**Four research tools run the standard lookups**: `research_person`, `research_company`, `research_offering`, `research_track_record` (past funds from filings). Each gives tool-run ids to cite, nothing-found lines, unconfirmed same-name matches, what's queued and what needs a browser. Single-source tools follow up one lookup. Judgment stays yours.
 
-Rules that apply to every source: public only (never cite private material); read documents in full (`research_read`, every part); a shared name is not a match; the sponsor repeating itself is not verification; facts only.
+## Rules for every source
 
-**The newest deck is the deck of record**. When a sponsor sends a new deck, cite and check the newest one; mark the older deck's reference superseded and don't check sentences against it.
+- Public only. Read documents in full (`research_read`, every part). A shared name is not a match. The sponsor repeating itself is not verification. Facts only.
+- **Never route around a block.** A page that refuses us (robots.txt, 403, CAPTCHA, sign-in) is recorded as blocked, never read another way. Wayback only for a page's history (earlier versions, dates), never to read a page that blocks us. The browser is for pages open to any visitor (registries, permit and code-report searches). A page behind a CAPTCHA, a bot check or a sign-in, or one that refuses automated reading, is a manual check for the person.
+- **The newest deck is the deck of record**: check the newest; mark older decks superseded.
+- **Only sources a sponsor stands behind count**: documents the operator sent or attached to the opportunity, offering documents, public filings (SEC, state, court), independent third-party records, and the sponsor's LIVE pages reachable by clicking from its site.
+- **Background only** (leads and Staff notes; never the basis for "contradicted", a finding, drift or a sponsor question; not cited on the member report): sponsor material no live page links to (guessed URL, sitemap-only, search-engine deep link, link hidden in code), material for a different fund, and Wayback captures of sponsor pages.
+- **Grade answers too**: a Wayback capture never earns a yes or partly alone (except R18, whose proof is archived sites). A member line or answer resting only on one gets a live source or moves to Staff notes. **Exception**: an archived INDEPENDENT publication (article, profile, a Reg CF platform's figures) may support a member line that states the capture date ("as archived in 2024"), never alone a contradicted claim, finding, red or yellow flag, or an answer that LOWERS a grade. `foundVia: wayback`.
+- **Our own podcast episodes count**: a published episode tagged with this deal or operator is the sponsor's public statement. Cite `/podcast/<address>` or `/exchange/<post id>`. `foundVia: our_recording`: its spoken figures never alone support a contradicted claim or finding.
+- **`foundVia`** on each reference: operator_sent, opportunity_document, filing, linked_page, sitemap_only, search_engine, wayback, url_guess, directory, third_party, our_recording; `appliesTo` (fund name) for another fund's document. A contradicted claim or finding resting only on sitemap_only, search_engine, wayback, url_guess or directory is refused. A record read where its registry or agency keeps it (state registry, EDGAR, BrokerCheck, NMLS, docket, HMDA, licence board, county recorder) is `third_party`; `directory` is a copying aggregator (OpenCorporates, Crunchbase, a members list). A .gov or registry reference without foundVia becomes third_party.
+- **Offering documents** filed with the SEC or linked from the live site are PUBLIC (quote, cite). One sent to us or filed confidential is CONFIDENTIAL (only documents the team attached count): full weight in grading and the ledger, but members' text carries only our conclusion, never its wording, page numbers or granular figures (those go in Staff notes). Property addresses, site names, unit counts, ownership structure and headline terms may be used. Full rule: the procedure's "Confidential documents".
 
-**Due diligence counts only sources a sponsor stands behind**. Two kinds of source:
-- **Counts**: documents the operator sent us or attached to the opportunity; offering documents; SEC, state, court and other public filings; independent third-party records; and the sponsor's LIVE pages a visitor can reach by clicking from its site.
-- **Background only**: sponsor material no live page visibly links to (a guessed URL, a page only in the sitemap, a search-engine deep link, a link hidden in the page code), material for a previous or different fund or offering, and Wayback captures of sponsor pages. Background can give leads and sit in Staff notes, but is never the basis for "contradicted", a finding, drift or a question to the sponsor, and is not cited on the member-facing report. **Grade answers follow the same rule** (Dec 2): a Wayback capture never earns a yes or partly on its own, except on R18, which names archived websites as its proof (how long the company has said what it says). A member line or grade answer resting only on a Wayback capture gets a live source or moves to Staff notes. **One exception, and its limit** (Dec 2): an archived copy of an INDEPENDENT third-party publication (an Inc. profile, a news article, a Reg CF platform's figures for a raise), cited as the archive's capture with its date, may support a member line, as long as the text states the capture date ("Inc.'s profile, as archived in 2024"). It is never the only basis for a contradicted claim, a finding, a red or yellow flag, or a grade answer that LOWERS a grade (a number found only on an old capture may be wrong and isn't really there now, so it shouldn't count against a company). The sponsor's own pages through Wayback stay background only. Mark such references `foundVia: wayback`.
-- **Our own podcast episodes count**: a published episode tagged with this deal or its operator is the sponsor's own public statement. Cite its page (`/podcast/<address>` or `/exchange/<post id>`; a relative path works). It gets `foundVia: our_recording`, so its spoken figures are never the sole basis for a contradicted claim or a finding.
-- Record how you reached each reference: `foundVia` (operator_sent, opportunity_document, filing, linked_page, sitemap_only, search_engine, wayback, url_guess, directory, third_party, our_recording) and, for a document from another fund, `appliesTo` (that fund's name). A contradicted claim or a finding whose only sources are sitemap_only, search_engine, wayback, url_guess or directory is refused. A record read on the registry or agency that keeps it (a state business registry, EDGAR, BrokerCheck, NMLS, a court docket, HMDA, a licence board, a county recorder) is `third_party`, never `directory`; `directory` is for a listing or aggregator that copies records (OpenCorporates, Crunchbase, a members list). A new reference on a .gov or registry host with no foundVia gets third_party by itself (Dec 1).
+## Reading and searching
 
-**Public vs confidential offering documents**. An offering document filed with the SEC or linked from the sponsor's live site is PUBLIC: quote and cite it like any source. One sent to us, or filed as confidential on the opportunity, is CONFIDENTIAL: it counts in full for grading and the claims ledger, but members' text carries only our conclusion from it, never its wording, page numbers or granular model figures (those go in Staff notes). Property addresses, site names, unit counts, the ownership structure and the headline terms may always be used. The rule is in the due-diligence rulebook, "Confidential documents".
+- **Long sources**: `research_read` and `read_document` take `find` (figure or phrase) and list the parts and pages that hold it; use it before opening a multi-part Form C, PPM or court petition. `research_read` reads Word, PowerPoint and Excel.
+- **A partial docket copy never carries a party's role**: note it "partial"; read the full docket (CourtListener docket API or live page) before naming a role.
+- **An empty saved search page is not "nothing found"** (it stores the form; ICC-ES needs a manufacturer filter): run it with filters in a browser and save the results.
+- **Every name variant, full name each time**: "Christopher" alone proves nothing. `research_person` runs the full legal name, then variants (Chris, middle, maiden) with the last name, citing each; pass forms it can't guess. EDGAR full text on "First Last" misses "First Middle Last".
+- **Form D/A totals are cumulative** to the amendment date ("$4.2M sold as of the Mar 2026 amendment"). EDGAR full-text counts are filings, not issuers ("N filings by M issuers").
+- **SEC litigation releases and administrative proceedings**: `research_person`/`research_company` search both lists by respondent and keep the run (cite `tool-run:<id>`); `sec_litigation` does one name. Run each principal, the firm and former names. BLOCKED is not nothing found; browser only then. Respondents only, not release text. T17 and R20 rest on it.
+- **SALI (the SEC's action lookup for individuals) covers only individuals' actions filed through 2025-09-24 that ended in a judgment or order.** Write "no SEC action in the SEC's litigation lookup (actions through Sep 2025 that ended in a judgment or order)" about a named person with that run cited, never "no SEC action". A company: "no SEC litigation release or administrative proceeding naming <company> as a respondent (searched <date>)" from `sec_litigation`. EDGAR full text doesn't index releases. A "positive control" line needs its own stored run. Run SALI once per name variant, full name each time.
 
-**Searching inside a long source** (2026-11-13): `research_read` and `read_document` take `find` (a figure or phrase). The reply lists which parts and pages hold it, with snippets. Use it before opening the parts of a multi-part Form C, a long PPM or a court petition. `research_read` also reads Word, PowerPoint and Excel files now.
+**Form D rules:**
+- The Rule 503 annual amendment is owed only by an ongoing offering; old $0-sold Form Ds are history, not a finding.
+- A vehicle with no Form D is a GAP, not a finding (Reg S or never sold needs none); say what would settle it.
+- A minimum-investment cut over 10% needs an amended Form D (Rule 503(a)(3)); none on file = a missed amendment.
 
-**A partial copy of a court docket never carries a party's role**. A stored docket copy showing 20 of 70 entries listed a person as "Defendant / Counter Claimant"; the live docket has no such proceeding. Label a partial docket copy "partial" in the reference note, and before a role or a party goes in a report, read the full docket (CourtListener's docket API, or the live page).
+**Places that block us** (manual check, or a gap with the link): Delaware's register (warns automated access gets suspended: never capture it; take R18's incorporation date from a filing or leave it unknown); Ohio (businesssearch.ohiosos.gov), Arizona and California bizfile (CAPTCHA even in a browser). Accela permit portals: archive the search-results page, not the record link. An EDGAR exhibit too large to archive: cite its EDGAR URL. Inc. 5000 listings: read on inc.com in a browser and save to the deal.
 
-**Saved search pages often show no results**. A search UI's archived page (ICC-ES directory, permit portals, newsrooms) usually stores the empty form, not the results, and an unfiltered search can return 0 where a filtered one finds the record (ICC-ES: filter by manufacturer to find the report). Never read an empty saved search as "nothing found": run the search with its filters in the browser and save the results page as a document.
+## Always run
 
-**SEC litigation releases and administrative proceedings** (2026-11-16): `research_person` and `research_company` search both SEC lists by respondent name and keep the run, so a clean result is citable as `tool-run:<id>`; `sec_litigation` does one name. Run each principal, the firm and its former names. A BLOCKED answer (a list didn't load or ignored the name) is not "nothing found". It matches respondents only, never a release's text. Use the browser only if it is BLOCKED. T17 and R20 rest on it.
-
-**SALI's coverage is narrower than a clean result sounds** (2026-11-13). The SEC action lookup covers only actions filed through 2025-09-24 that ended in a judgment or order. Write the note as "no SEC action in the SEC's litigation lookup (actions through Sep 2025 that ended in a judgment or order)", never "no SEC action". It searches INDIVIDUALS only, so that wording goes only on a sentence about a named person, with a SALI run for that person cited. For a company, the search is `sec_litigation`; write "no SEC litigation release or administrative proceeding naming <company> as a respondent (searched <date>)" and cite that run. (EDGAR full-text search does not index these releases, so a full-text "nothing found" says nothing about enforcement.) A "positive control" line needs its own stored run behind it (cite the tool run or stored copy); with nothing stored, leave the line out.
-
-**Form D/A totals are cumulative as of the amendment date**. An amendment's "total sold" is everything sold to that date, not money raised in the first-sale year: date it to the amendment ("$4.2M sold as of the Mar 2026 amendment"). EDGAR full-text counts are FILINGS, not issuers: a Form D and its amendments count separately, so say "N filings by M issuers" or count issuers.
-
-**Every name variant, with the full name each time**. A search on "Christopher" or "Steve" alone proves nothing. `research_person` runs the full legal name, then each variant (Chris, Steven, a middle name, a maiden name) with the last name, and cites each run; pass any maiden, former or nicknamed forms it can't guess.
-
-**Three Form D rules**:
-- The Rule 503 annual amendment is owed only by an offering that is still going on. Earlier Form Ds with $0 sold and no later sales are history, not a missed amendment and not a finding.
-- A limited partnership or other vehicle with no Form D on file is a GAP, not a finding: a Reg S offering or a vehicle that never sold needs no Form D. Say what would settle it.
-- A cut in the minimum investment of more than 10% is a material change that needs an amended Form D (Rule 503(a)(3)); with none on file, count it as a missed amendment, on top of any annual one missed.
-
-**The Delaware register warns that automated tools can get access suspended** (2026-11-13). Don't capture it automatically. An incorporation date needed for R18 comes from a filing that states it (a Form D's year of incorporation, a Form C), or stays unknown with a manual check.
-
-**Ohio** has no `state_registry` route: read businesssearch.ohiosos.gov in the browser; if it's blocked, it's a gap.
-
-**Browser only** (2026-11-13): a 2025 Inc. 5000 listing is read on inc.com in a browser (save the page to the deal). For an app's release date, use Apple's `lookup?id=` endpoint (below).
-
-**Places that block us** (Nov 13): the Ohio and Arizona business registries and California's bizfile show a CAPTCHA even in a browser, so formation records there are a manual check. Accela permit portals open a record only after an address search inside a session: archive the search-results page, not the record link (the record link archives as an empty "no results" page). EDGAR exhibits are permanent public records: if one is too large to archive, cite the EDGAR URL.
-
-## The always-run list (cited in nearly every report)
-
-| Source | Covered by | Used in |
-|---|---|---|
-| **SEC EDGAR filings** (16 of 16 reports) | `research_company` (filer record and filings), `research_offering` (every Form D and Reg CF filing with amounts sold, investors and intermediary) | offering, money, identity, issues |
-| **SEC full-text search** (12) | `research_person`, `research_company`: the exact name in quotes, short forms, former names. Finds Form D related-person listings the name search misses. Search the fund name and a distinctive phrase from the pitch with `sec_full_text` yourself | entities, offering, people |
-| **BrokerCheck** (16) | `research_person` (by name, then by CRD for full disclosures; pass the CRD when known); `research_company` for a FIRM, with its BrokerCheck and Form ADV | people |
-| **Investment adviser records / Form ADV** (9) | `research_company`; read the Form ADV PDF with `research_read` (assets under management as filed, owners, disclosures) | people, entities, fund size |
-| **OFAC sanctions** (16) | `research_person`, `research_company`: every person and entity, every name variant | people, entities |
-| **CourtListener** (15) | `research_person`, `research_company`: federal dockets including bankruptcy; open a docket through `research_read`; `court_search` with `type: o` for opinions | people, issues |
-| **Wayback Machine** (15) | `research_company` gives a website's first-seen date; `wayback_snapshots` lists every capture; `research_read` on captures from each year: claims that changed, team members who disappeared, past deals dropped from the site | track record, issues, drift |
+| Source | Covered by |
+|---|---|
+| **SEC EDGAR** | `research_company`; `research_offering` (every Form D and Reg CF filing: amounts, investors, intermediary, Item 16, filed vs expected) |
+| **SEC full text** | `research_person`, `research_company` (quoted name, short and former names; finds Form D related persons). Fund name and a pitch phrase: `sec_full_text` |
+| **BrokerCheck, Form ADV** | `research_person` (name, then CRD; pass the CRD when known); `research_company` for a firm; read the ADV PDF (AUM, owners, disclosures) |
+| **OFAC sanctions** | both, every person, entity and variant |
+| **CourtListener** | both: federal dockets incl. bankruptcy; open dockets with `research_read`; `court_search` `type: o` for opinions |
+| **Wayback** | `research_company` (first seen); `wayback_snapshots`, then captures per year: changed claims, departed people, dropped deals |
+| Also in `research_company` | state registers, enforcement, sanctions, USPTO, PCAOB, OTC Markets, CFPB, California licences, domain history |
 
 ## By question
 
 ### Did the raise happen, and for how much?
-- `research_offering` covers it: every Form D (amount sold and investor count) and Reg CF Form C (target and maximum, then C-U progress and C-AR annual reports) for the deal and its related entities, with filed-versus-expected facts.
-- Reg CF platforms' own pages (Wefunder, Republic, StartEngine, Netcapital): a live page that refuses us is recorded as blocked and not read another way. The Internet Archive's captures are used only for a campaign's history (earlier versions and their dates: total raised and investor count over time), cited as the archive's capture with its date. **The campaign slug can differ from the company name**: on one report the obvious slug (wefunder.com/<name>) had no captures, while a variant with a dot in it had two captures with total raised, investor count, the full cap table and related-party rows. Try name variants with dots and dashes in `wayback_snapshots`.
-- **Form C exhibits** are listed in the filing directory (`.../<accession>/`) as `document_N.pdf`; scanned ones come back from `research_read` with no text: call it again with `pageImages` and read the pages as pictures (a 56-page scanned memo, Dec 2026). `documents_list.htm` is JavaScript-only and returns nothing.
-- **A StartEngine Form C memorandum follows a fixed layout** (Dec 2026): team about p.5, ownership and prior offerings pp.11-12, liquidity, debt and related parties pp.13-14, use of proceeds pp.14-15, reporting p.16, financial statements from about p.17, the state corporate documents at the end; the StartEngine profile screenshots in the middle can be skipped. Read the pages you need with `pageImages`, four a call.
-- **A Form C cover's "Cost of Goods Sold" can hold total operating expenses** (one showed $366,944 on the cover and $0 cost of sales in the statements). Check any cover figure against the statements before using it.
-- **Cite a long scanned PDF by page** (Dec 15): page numbers written in member text aren't shown to members, so make one reference per section of the document you rely on, its link ending `#page=N` and its title naming the page ("Form C memorandum, p. 13: related parties"), and cite those.
-- **Statement totals validate a reading of a scan:** tie the figures you read off a scanned statement to the Form C XML.
-- **KingsCrowd** (kingscrowd.com): Reg CF raise histories and amounts (2 reports, used in money and offering). Has returned 403 to us.
-- **Caplight** (caplight.com): private-company valuations and secondary data, when public.
-- Missing filings: check the rule that triggers them before calling one an issue (see the main rulebook).
-- **A filer's whole filing history with dates**: `data.sec.gov/submissions/CIK##########.json` (ten-digit, zero-padded CIK) through `research_read`. It showed an umbrella series filer silent for three and a half years (2026-12-10).
+- `research_offering`: Form D sold and investors; Form C target/max, C-U progress, C-AR reports. Full filing history: `data.sec.gov/submissions/CIK##########.json` (ten-digit, zero-padded) via `research_read`.
+- Reg CF platforms (Wefunder, Republic, StartEngine, Netcapital): a page that refuses us is blocked. Captures only for a campaign's history, with capture date. Slugs differ from names (wefunder.com/<name> may be empty; try dot and dash variants in `wayback_snapshots`).
+- **Form C exhibits**: `document_N.pdf` in `.../<accession>/` (`documents_list.htm` is JavaScript, empty). Scanned: `research_read` with `pageImages`, four pages a call.
+- **StartEngine Form C layout**: team ~p.5, ownership and prior offerings pp.11-12, liquidity, debt, related parties pp.13-14, use of proceeds pp.14-15, reporting p.16, financials from ~p.17, corporate documents last.
+- A Form C cover's "Cost of Goods Sold" can hold total operating expenses: check cover figures against the statements; tie scanned figures to the Form C XML.
+- **Long scanned PDF**: one reference per section relied on, link ending `#page=N`, title naming the page ("Form C memorandum, p. 13: related parties").
+- KingsCrowd (kingscrowd.com, has returned 403); Caplight (caplight.com) when public.
+- A missing filing is an issue only if a rule triggered it.
 
 ### Who are these people?
-- `research_person` first: BrokerCheck and adviser records, SEC full text on every name variant, federal courts, sanctions, SEC enforcement, and the licences and patents that fit the stated role and state.
-- **California licences** (2026-10-26; `research_person` and `research_company` run them when the role or industry and the state fit): `licence_lookup(registry: "dre", name | number)` for a real estate salesperson, broker or corporation (status, first licensed, RESTRICTED flag, the broker or officer linked), then `research_read` the live DRE record linked on the line for former names and any disciplinary action; `licence_lookup(registry: "cslb", ...)` for a contractor licence and the officers and qualifiers on it. Both from our weekly copy of the regulator's official download (the answer gives its as-of date); current licences only, so not found is not never licensed.
-- Other licences at the issuing body: **California Bar** (apps.calbar.ca.gov), state CPA boards via CPAverify, NMLS Consumer Access for lending, other states' real estate boards. Behind a CAPTCHA → a manual check.
-- `nih_grants(name, kind: pi)` for a claimed research career.
-- **Middle names**: an EDGAR full-text search on "First Last" misses a filing that names them "First Middle Last" (a principal of a Form D filer, 2026-12-15). Search with the middle name or initial too.
-- **Team pages drawn by script** (bios that appear only after the page's scripts run, e.g. a sponsor's About page): `research_read` and the citation checker see an empty page. Read them in a browser and cite the page.
-- **Court name searches miss a company that is one of many defendants**: run a party search on the entity as well (2026-12-10: a federal suit naming one surfaced only through a review site, then a party search).
-- **State banking orders**: the Connecticut Department of Banking's bulletin pages link the full order PDFs, which recite other states' earlier orders against the same people.
-- Wikipedia only as a pointer to primary sources, never as the source.
-- LinkedIn: public search results only (Investor Collective's rule: no automated LinkedIn scraping).
+- `research_person` first (adviser records, full text, courts, sanctions, enforcement, licences and patents by role and state).
+- **California licences**: `licence_lookup(registry: "dre", name|number)` (status, first licensed, RESTRICTED, linked broker), then `research_read` the live DRE record for former names and discipline; `registry: "cslb"` for contractors and their officers. Current licences only: not found is not never licensed.
+- Other licences: California Bar (apps.calbar.ca.gov), CPAverify, NMLS Consumer Access, other states' real estate boards; CAPTCHA or 403 = manual check.
+- `nih_grants(name, kind: pi)` for a research career.
+- Script-drawn team pages read empty: read in a browser and cite the page.
+- A company among many defendants: also run a party search on the entity.
+- Connecticut Department of Banking bulletins link full orders reciting other states' orders.
+- Wikipedia only as a pointer to primary sources.
+- **LinkedIn only through public web search** (no automated LinkedIn scraping). Never search by a person's face.
 
 ### Is the entity real and in good standing?
-- `research_company` covers the free state registers (CO, CT, NY, OR). **NY covers every entity**, dissolved ones too, by current or former names, with the status after each filing ("DISSOLUTION BY PROCLAMATION → Inactive" is a tax delinquency dissolution; a later "CERTIFICATE OF PAYMENT OF TAXES → Active" reinstates it) and the filed addresses. **CO** includes each entity's filing history (periodic reports, name, agent and jurisdiction changes, delinquency).
-- A contractor or broker the deal depends on in California: `licence_lookup` (above).
-- **OpenCorporates** pages read through `research_read` (identity and entities): a public aggregator of state records (foreign qualifications and statuses); mark it `foundVia: directory`. If it shows a CAPTCHA, it's a manual check.
-- Delaware, California, Florida, Maryland and most other states: try the registry in the browser; if it's blocked, it's a gap with the registry link.
-- Domain records: `research_company` with the website (or `domain_lookup`): when the site was registered against "founded in".
-- **Who owns a property, and its assessed value**: a state's public parcel layer (on ArcGIS, read through `research_read`) is an official source for owner and assessed value. **Vermont**: the VCGI statewide parcel layer (query the ArcGIS REST endpoint by town and owner name or address; it returned known parcels in test searches, so a miss means a miss). The GIS year differs by town: say which year the record is. Deeds and liens stay a manual check.
+- Free registers CO, CT, NY, OR in `research_company`. NY: every entity incl. dissolved, by current or former name, status per filing ("DISSOLUTION BY PROCLAMATION → Inactive" = tax delinquency; "CERTIFICATE OF PAYMENT OF TAXES → Active" reinstates), addresses. CO: filing history (reports, name, agent, jurisdiction, delinquency).
+- OpenCorporates via `research_read`, `foundVia: directory`; CAPTCHA = manual check.
+- Other states (Delaware, California, Florida, Maryland…): try in a browser; blocked = a gap with the registry link.
+- Domain registration vs "founded in": `research_company` or `domain_lookup`.
+- **Property owner and assessed value**: state parcel layers on ArcGIS via `research_read`. Vermont: VCGI statewide parcels (ArcGIS REST by town and owner or address; a miss is a miss); state the GIS year. Deeds and liens: manual check.
 
-### Are the claims about partners, customers, patents and products real?
-- The counterparty's own site, filings or press: a partner confirming it publicly is **proven**.
-- `federal_awards(name)` for government contracts and grants (USAspending, SBIR included); `nih_grants`; `clinical_trials`; `fda_lookup` (a 510(k) is a clearance, not an approval).
-- **USPTO** (2 reports): `uspto_lookup(trademark: serial or registration number)` for TSDR status and owner; `uspto_lookup(patent | application | applicant)` for the Open Data Portal's patent record (filed is not granted: check status and grant date). Both need a free USPTO API key; until it's set the tool answers BLOCKED and a person checks tsdr.uspto.gov / ppubs.uspto.gov (a manual check). TSDR has no name search: a mark by name is a person's search at tmsearch.uspto.gov. When USPTO's own record and Google Patents or Justia disagree on inventors or assignees, USPTO's record counts.
-- App store listings (apps.apple.com) for product claims: the listing is the sponsor's own words.
-- **Apple's iTunes lookup** (`itunes.apple.com/lookup?id=<app id>`) gives the app's original `releaseDate`, dating a "we launched in month X" claim independently; add `&country=gb` (or another country) to test "available in Europe".
-- **A deleted marketing page may still be live at a sub-page URL**. Check before writing "gone".
+### Partners, customers, patents, products
+- A counterparty confirming on its own site, filings or press = **proven**.
+- `federal_awards` (USAspending incl. SBIR), `nih_grants`, `clinical_trials`, `fda_lookup` (510(k) = clearance, not approval).
+- **USPTO**: `uspto_lookup(trademark: number)` for status and owner; `uspto_lookup(patent|application|applicant)` (filed is not granted). Without a key it answers BLOCKED: a person checks tsdr.uspto.gov / ppubs.uspto.gov; marks by name at tmsearch.uspto.gov. USPTO beats Google Patents or Justia.
+- App listings (apps.apple.com) are the sponsor's words; `itunes.apple.com/lookup?id=<app id>` gives `releaseDate` (`&country=gb` tests availability).
+- A "deleted" page may live at a sub-page URL.
 
-### Are the financial statements audited by a real auditor?
-- `research_company` checks the named auditor (pass `auditor`) or who audits the CIK. One lookup: `pcaob_auditor(firm | firmId)`: the auditor's Form AP filings (every SEC-issuer audit report it signed since 2017, with issuer, date and engagement partner); `pcaob_auditor(issuer | cik)`: who audits an SEC issuer. A firm on a Form AP was PCAOB-registered when it filed. From our weekly copy of the AuditorSearch download (as-of date in the answer). It does NOT show registration status, revocations or inspection reports, and an auditor of only private companies or broker-dealers files no Form AP: pcaobus.org's pages are behind a bot check, so those are a manual check.
-- State CPA licence of the auditor: CPAverify (a manual check).
+### Audited by a real auditor?
+- `research_company` (pass `auditor`) or `pcaob_auditor(firm|firmId)`: Form AP filings since 2017 (issuer, date, partner); `pcaob_auditor(issuer|cik)`: who audits an issuer. A Form AP means registered when filed. No registration status, revocations or inspections, and private-company or broker-dealer auditors file none; pcaobus.org has a bot check, so those and the CPA licence (CPAverify) are manual checks.
 
 ### Is the press independent?
-- Paid wires are the sponsor's words: GlobeNewswire, PR Newswire, Business Wire, EIN Presswire, Accesswire, IBN, PRWeb, Marquis Who's Who, and syndicated copies on Yahoo Finance, MarketWatch or local news sites (e.g. pr.enewscourier.com).
-- Trade press that has been useful: TechCrunch (5 reports), ImpactAlpha, Canary Media, Music Business Worldwide, LA Business Journal, CNBC, local papers (Colorado Sun, WRAL). A trade story "sourced from the company's press release" is the press release, and a sponsored piece ("in collaboration with") is the sponsor's.
-- **Industry benchmarks to set a sponsor's numbers against:** a listed company's own filings in the same industry (its annual report or 6-K exhibits: margins, customers) and trade press that reports peers' half-year figures.
+- Paid wires are the sponsor's words: GlobeNewswire, PR Newswire, Business Wire, EIN Presswire, Accesswire, IBN, PRWeb, Marquis Who's Who, and syndicated copies (Yahoo Finance, MarketWatch, pr.enewscourier.com). A story "sourced from the company's release" or "in collaboration with" is the sponsor's.
+- Useful trade press: TechCrunch, ImpactAlpha, Canary Media, Music Business Worldwide, LA Business Journal, CNBC, local papers (Colorado Sun, WRAL).
+- Benchmarks: a listed peer's filings (annual report, 6-K exhibits) and trade press on peers.
 
 ### What do customers and investors say?
-- **Better Business Bureau** (bbb.org profile: rating, complaint count, unresolved complaints) for B21. Search the business name plus city; a business with no BBB profile is not a finding. If bbb.org blocks the fetch, record B21 unknown with the search you tried, never no.
-- **Investor complaints and lawsuits** (T17): CourtListener party searches for the leaders and the firm, state securities regulators' enforcement pages, BrokerCheck disclosures.
-- CFPB complaints for financial companies: use the `cfpb_complaints` tool, never `research_read` on a CFPB page (the pages are built by JavaScript and come back empty); BBB, Trustpilot and Glassdoor: use the browser only for pages that need JavaScript and are open to any visitor; a site that refuses automated reading or needs a sign-in (Glassdoor, often BBB and Trustpilot) is a manual check for the person; Reddit and BiggerPockets through search. A clean `cfpb_complaints` search is a kept run: cite its tool-run.
-- **Meta Ad Library** (facebook.com/ads/library) on EVERY report: ads are where the boldest promises live, so what an ad says goes on the claims ledger like anything on the sponsor's site (a 'no fees' or '14% returns' ad the filings contradict is graded contradicted, and on a number investors rely on it is critical fact 6), and whether the ads break Meta's rules answers R22. Ask the person you're working with to open facebook.com/ads/library themselves, search the operator, the fund and its principals, and tell you what the ads say and their start dates (figures often sit in the ad IMAGE, and the page's "Page transparency" panel can name the organization responsible for it). Record it as a reference they read (`browserRead: true`, with what they said the ads showed). If they can't, it's a gap. An advertiser account that only shares the sponsor's name is not the sponsor until something besides the name (the landing domain, the page's linked website, the sponsor's own link to it) ties it to them. One firm shown as responsible for another firm's ad page is a fact about the page; that one firm runs the other is an inference until a filing says so.
+- **BBB** (bbb.org) for B21, name plus city. No profile is not a finding; if blocked, B21 is unknown with the search tried, never no.
+- **T17**: CourtListener party searches, state securities enforcement pages, BrokerCheck disclosures.
+- CFPB: `cfpb_complaints` only (pages read empty); a clean search is citable.
+- Trustpilot, Glassdoor, often BBB refuse automated reading or need sign-in: manual check. Reddit, BiggerPockets through search.
+- **Meta Ad Library** (facebook.com/ads/library) on EVERY report: ad claims go on the ledger like the site (a 'no fees' or '14% returns' ad the filings contradict is contradicted; on a number investors rely on, critical fact 6); breaking Meta's rules answers R22. Ask the person to open it themselves, search the operator, fund and principals, and tell you what the ads say and their start dates (figures often in the IMAGE; the "Page transparency" panel can name the responsible organization). Record it as their read (`browserRead: true`, what they said). If they can't, it's a gap. A same-name advertiser isn't the sponsor until landing domain, linked site or the sponsor's own link ties it. One firm responsible for another's ad page is a fact about the page; that one runs the other is inference until a filing says so.
 
 ### What do the rules say?
-- **State adviser exemptions**: a state's private-fund adviser exemption often forbids advertising. Read the state's administrative code on Cornell LII (law.cornell.edu/regulations/<state>), e.g. Utah Admin. Code R164-4-9; state securities sites often fail to load. A Utah GP that advertises can't use the no-filing private-fund exemption.
-- **Cornell LII** (law.cornell.edu/cfr) for the text of a rule (Reg CF, Rule 506, Rule 507): cite the rule when deciding whether a filing was required. eCFR (ecfr.gov) has served a "Request Access" CAPTCHA page.
+- Rule text on Cornell LII: law.cornell.edu/cfr (Reg CF, Rule 506, 507) and law.cornell.edu/regulations/<state>. State adviser exemptions often forbid advertising (a Utah GP that advertises loses the no-filing private-fund exemption, Utah Admin. Code R164-4-9). ecfr.gov and state securities sites often fail.
 
-## Where positive evidence comes from (2026-10-26)
+## Where positive evidence comes from
 
-A yes on a grading question needs the same bar as a problem: a record the
-person or the sponsor didn't write. In rough order of how often they settle it:
+A yes needs a record the person or sponsor didn't write, roughly in order: SEC bios since 2001 (`sec_full_text`: S-1, 10-K, DEF 14A, 8-K, with role and years); Form ADV Part 2B (education, five years' history, AUM trend); BrokerCheck / IAPD (every firm, ~ten years); wire releases ("X joins Y as CFO") for role and date; news quotes in any paper, any year (paywalled archives such as Newspapers.com, ProQuest, NewsBank: manual check, never a sign-in); employer team pages in Wayback; licence boards (403 = manual check); Google Patents (inventor plus assignee); `federal_awards`, `nih_grants`. Degrees are rarely checkable (paid, needs consent): nothing found unless an outside record confirms the program.
 
-- **SEC filings since 2001** (`sec_full_text`): officer and director bios in
-  S-1, 10-K, proxy (DEF 14A) and 8-K filings name the role and the years.
-  The best single source for anyone who was ever an officer of a public
-  company.
-- **Form ADV Part 2B** (`adviser_firm`): an adviser's brochure supplements give
-  each named person's education and five years of business history; ADV across
-  years shows assets under management growing or shrinking.
-- **BrokerCheck / IAPD employment history** (`brokercheck`): every firm a
-  registered person worked at, about ten years back, plus qualifications.
-- **Wire-service press releases** (PR Newswire, Business Wire, GlobeNewswire):
-  "X joins Y as CFO", acquisitions, exits. Written by the company announcing
-  it, not by the person: counts for the role and the date.
-- **News quotes, any legitimate paper, any year**: "X, a vice president at
-  Merrill Lynch, said…" confirms the employer at that date. Old archives are
-  mostly paywalled (Newspapers.com, ProQuest, NewsBank): a manual check with the
-  exact search, never a sign-in.
-- **The employer's own team page in the Wayback Machine**
-  (`wayback_snapshots`): the person listed in a given year.
-- **Licence lookups at the issuer** (NMLS, state bars, CPA boards, real estate
-  boards): reachable ones directly; NMLS Consumer Access and some boards refuse
-  automated reads (403), so those are manual checks.
-- **Patents** (Google Patents): inventor plus the assignee, which is usually
-  the employer.
-- **Government awards** (`federal_awards`, `nih_grants`): real customers and
-  real work.
+## Don't rely on
 
-Degrees are rarely checkable (the clearinghouse is paid and needs consent):
-nothing found unless an outside record confirms the exact program.
+Added when a stronger source showed a site wrong: **site | date | report | what was wrong | what showed it**. May point to a lead; never cited alone. The citation checker and skeptic propose lines.
 
-## Don't rely on (sources shown to be wrong)
+- digitalmusicnews.com (sponsored pieces) | 2026-10-21 | a Reg CF report | an "in collaboration with" piece described a different product with a similar name | sponsored = the partner's words; match product name and website first
+- cbinsights.com profiles matched by name | 2026-10-21 | a Reg CF report | a similar-name profile was another company | match by website or a second identifier (founder, address, CIK)
 
-A website goes here when a later, stronger source showed something it said was
-wrong: a rumour site, a content farm, an aggregator that invents figures, news
-that ran ahead of the facts. One line each: **site | date added | which report |
-what it got wrong | what showed it**. A source on this list may still point you
-to a lead, but it is never cited as evidence on its own; find the primary
-record. The citation checker and the skeptic propose additions when they catch
-one.
+## Waste of time
 
-- digitalmusicnews.com (sponsored pieces) | 2026-10-21 | a Reg CF report | a DMN piece "in collaboration with" a partner company described a different product under a similar name | a sponsored piece is the partner's own words, never independent; cite it only as what the company said, and confirm the product name and website match before using it
-- cbinsights.com profiles matched by name | 2026-10-21 | a Reg CF report | a profile under a similar name was a different company | match a profile by website or a second identifier (founder, address, CIK), never by name alone
+- Blocked or 403, recorded as blocked: Google Patents (often; try USPTO first), Justia, live Wefunder, Business Wire, KingsCrowd, digitalmusicnews, Axios, the Washington Times, WUSA9, state utility commission dockets (Maryland PSC).
+- CAPTCHA walls: Bizapedia, OpenCorporates, ecfr.gov (use Cornell LII).
+- OTC Markets pages: JavaScript only; use SEC filings or a browser.
+- Newsletter archives may refuse us while single issues read: read the issue's own address.
+- A WebFetch read is a summary: only "reported by <outlet>, <date>", never a quote; cite the article's address, noting the summary.
 
-## Waste of time (so far)
-- Google Patents, Justia patents: blocked or 403 to us.
-- Live Wefunder and Business Wire pages: 403, recorded as blocked and not read another way. Archive captures are only for a page's history (earlier versions, dates).
-- News sites that refuse `research_read` (Axios, the Washington Times, WUSA9) and state utility commission case pages (Maryland PSC): a live site that refuses us is recorded as blocked and not read another way. Archive captures are only for a page's history (earlier versions, dates), never to read a page that blocks us. A WebFetch read is a summary, not the page: it can support a sentence only as "reported by <outlet>, <date>", never as a quote, and the citation is the article's own address with a note that it was read as a summary.
-- KingsCrowd and digitalmusicnews: 403.
-- Bizapedia: CAPTCHA wall. OpenCorporates has walled too (see above).
-- ecfr.gov: CAPTCHA wall; use Cornell LII.
-- OTC Markets company pages: JavaScript only; use the SEC filings or a browser.
-- Trustpilot, BBB, Glassdoor: they refuse automated reading or need a sign-in; a manual check for the person if it matters.
-- Newsletter archive pages (2026-12-15) can refuse the server while single issues read fine: read the issue's own address.
+## Not here on purpose
 
-## What's not here on purpose
-- Paid databases (PACER, OpenCorporates API, Cobalt, ATTOM, UniCourt): never, and never suggested. Free route for federal court papers: RECAP copies, on CourtListener or the Internet Archive (`archive.org/metadata/gov.uscourts.<court>.<pacer_case_id>` lists every document RECAP holds for a case). No free route = a gap.
+- **No paid lookups or databases** (PACER, OpenCorporates API, Cobalt, ATTOM, UniCourt): never used, never proposed. Free federal court papers: RECAP on CourtListener or `archive.org/metadata/gov.uscourts.<court>.<pacer_case_id>`. No free route = a gap.
 - Private material (emails, call notes, forwarded files): never a source.
